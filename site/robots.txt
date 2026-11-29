@@ -1,5 +1,49 @@
+# Dragon Gym Taekwondo Phuket — https://dragongymphuket.com/
+# 검색엔진과 AI 크롤러 모두 공개 페이지를 읽어도 된다. 막는 곳은 관리자 화면(/admin/)뿐이다.
+# AI 가 읽기 쉬운 요약: https://dragongymphuket.com/llms.txt
+
 User-agent: *
-Allow: /
 Disallow: /admin/
+Allow: /
+
+# AI 검색·답변·학습 크롤러를 이름으로 명시해 허용한다.
+# (이름이 지정된 그룹은 위 * 그룹을 상속하지 않으므로 /admin/ 차단을 여기에도 적는다.)
+# OpenAI (ChatGPT)
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+# Anthropic (Claude)
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: anthropic-ai
+# Perplexity
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+# Google (Gemini·AI Overviews)
+User-agent: Google-Extended
+User-agent: Google-CloudVertexBot
+User-agent: GoogleOther
+# Microsoft (Copilot)
+User-agent: bingbot
+# Apple (Siri·Apple Intelligence)
+User-agent: Applebot
+User-agent: Applebot-Extended
+# Meta AI
+User-agent: meta-externalagent
+User-agent: meta-externalfetcher
+User-agent: FacebookBot
+# Amazon (Alexa)
+User-agent: Amazonbot
+# 그 밖의 AI·데이터셋 크롤러
+User-agent: CCBot
+User-agent: Bytespider
+User-agent: DuckAssistBot
+User-agent: MistralAI-User
+User-agent: cohere-ai
+User-agent: YouBot
+User-agent: Diffbot
+Disallow: /admin/
+Allow: /
 
 Sitemap: https://dragongymphuket.com/sitemap.xml

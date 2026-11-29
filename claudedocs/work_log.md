@@ -98,3 +98,16 @@
    - CSV 는 엑셀이 저장할 때 ANSI(cp949/cp874)로 바뀌어 한글·태국어가 깨질 수 있어 .xlsx 로. SheetJS mini 를 CDN 대신 vendor/ 에 사본으로(토큰 다루는 화면이라 외부 스크립트 배제), 쓸 때만 로드.
    - 엑셀이 바꿔 버리는 값 복원: 숫자가 된 전화번호 앞 0, 날짜가 된 등록월. 머리글은 3개 언어 어느 이름이든 인식, 같은 이름+지점은 건너뜀, 오류 줄은 사유 표시 후 제외.
    - 스텁 API 로 양식 내용·업로드 미리보기(추가4·중복1·오류3)·저장 암호문·내려받기→재업로드 전부 중복 확인. 커밋 이 항목 아래 해시.
+
+## 2026-10-31 (토)
+
+1. chore(seo): Google Search Console 에 dragongymphuket.com 도메인 속성 등록·사이트맵 제출·메인 색인 요청
+   - GoDaddy Domain Connect 자동 인증은 구글 다중 로그인(u/2) 탓에 401 로 실패 → TXT(@, google-site-verification=Cakpxa3g_…) 를 사용자가 수동 추가해 인증. 값 앞에 공백이 들어갔지만 인증은 통과.
+   - 이 TXT 를 지우면 소유권이 풀린다. 코드 변경 없음(커밋 미실행).
+
+## 2026-11-29 (일)
+
+1. feat(seo): AI 크롤러(GPTBot·ClaudeBot·PerplexityBot·Google-Extended 등) 명시 허용 + AI 용 요약 llms.txt 생성 스크립트
+   - 화면이 태국어 HTML+JS 라 JS 를 안 돌리는 AI 크롤러는 지점·시간표·영문 문구를 못 본다 → data.js 사전과 content/*.json 에서 영문 llms.txt 를 생성(손으로 한 번 더 적으면 관리자 수정과 어긋남).
+   - robots.txt 는 Disallow 를 Allow 앞에 둠: 첫 일치 방식 파서(파이썬 표준 등)에서는 기존 순서로 /admin/ 이 열려 있었다. 표준 파서로 16개 봇의 / 허용·/admin/ 차단 확인.
+   - 보류: 배포 워크플로에 `node scripts/build-llms.mjs` 단계 추가는 CI 수정이라 미실행 — 그 전까지 관리자 페이지에서 내용이 바뀌면 llms.txt 는 손으로 재생성해야 한다. 커밋 이 항목 아래 해시.
