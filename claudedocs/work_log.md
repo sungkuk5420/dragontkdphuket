@@ -115,7 +115,11 @@
 2. feat(seo): 언어별 주소(/ · /en/ · /ko/) 사전 렌더링 — 문구·지점·전체 시간표·코치진·JSON-LD 를 HTML 글자로, 사이트맵 hreflang, IndexNow 키
    - 화면 조각을 render.js 로 빼 main.js 와 빌드(build-pages.mjs)가 같이 쓴다(두 번 적으면 크롤러용 HTML 과 화면이 어긋남). 언어 버튼은 치환 대신 링크, 옛 ?lang= 과 저장된 선택은 <head> 인라인 스크립트가 새 주소로 옮김.
    - JSON-LD 는 손으로 적던 것을 branches.json 에서 생성(라임라이트 운영시간이 빠져 있었다). 구조화 주소는 한 줄 영문 주소를 쉼표로 나눈 것이라 시·군 구분이 원래 손글씨와 조금 다르다.
-   - 미완: 배포 워크플로에 빌드 단계 추가(CI 수정)는 사용자 확인 대기 — 그 전까지 관리자 저장 뒤 크롤러용 HTML 은 손으로 재빌드. Bing 웹마스터 도구는 미로그인이라 미등록, IndexNow 전송은 main 배포 뒤. 커밋 이 항목 아래 해시.
+   - 미완: 배포 워크플로에 빌드 단계 추가(CI 수정)는 사용자 확인 대기 — 그 전까지 관리자 저장 뒤 크롤러용 HTML 은 손으로 재빌드. IndexNow 전송(`node scripts/indexnow.mjs`)은 main 배포 뒤. 커밋 e231364.
+
+3. chore(seo): Bing 웹마스터 도구에 dragongymphuket.com 등록(Search Console 에서 가져오기)·sitemap.xml 제출
+   - Search Console 속성은 도장 구글 계정(u/2, Yongtaek Yoo)에만 있어 그 계정으로 bing.com 에 조회 전용 동의(사용자 승인). 메타 태그 인증은 푸시가 한 번 더 필요해 버림.
+   - 제출 시점의 운영 사이트맵은 옛 것(주소 1개) — main 배포 뒤 Bing 이 다시 읽으면 /en/·/ko/ 가 잡힌다. 코드 변경 없음.
 
 2. ci(pages): 액션을 Node 24 런타임 버전으로 올리고 배포 직전에 llms.txt 를 다시 생성
    - checkout v4→v7, setup-node v4→v7, configure-pages v5→v6, upload-pages-artifact v3→v5, deploy-pages v4→v5, setup-chrome v1→v2(각 action.yml 에서 node24 확인).
