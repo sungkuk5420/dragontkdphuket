@@ -18,9 +18,16 @@
   <meta property="og:image" content="https://dragongymphuket.com/assets/og-cover.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <!-- 언어별 주소(hreflang)와 og:locale — scripts/build-pages.mjs 가 채운다 -->
+  <!--ssr:alternates-->
+  <link rel="alternate" hreflang="th" href="https://dragongymphuket.com/">
+  <link rel="alternate" hreflang="en" href="https://dragongymphuket.com/en/">
+  <link rel="alternate" hreflang="ko" href="https://dragongymphuket.com/ko/">
+  <link rel="alternate" hreflang="x-default" href="https://dragongymphuket.com/">
   <meta property="og:locale" content="th_TH">
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:locale:alternate" content="ko_KR">
+  <!--/ssr:alternates-->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Dragon Gym Taekwondo Phuket">
   <meta name="twitter:description" content="Kids & athlete taekwondo classes in Phuket. Suan Luang HQ, Limelight and Thalang. Free trial.">
@@ -34,213 +41,276 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Kanit:wght@600;700&family=Noto+Sans+Thai:wght@400;500;600&family=Source+Sans+3:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&family=Black+Han+Sans&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" referrerpolicy="no-referrer">
-  <link rel="stylesheet" href="styles.css?v=25">
+  <link rel="stylesheet" href="styles.css?v=26">
 
-  <!-- 구조화 데이터: 조직 + 지점 3곳 + FAQ -->
+  <!-- 구조화 데이터: 조직 + 지점 3곳 + FAQ — scripts/build-pages.mjs 가 content/*.json 에서 만든다 (손으로 고치지 않는다) -->
+  <!--ssr:jsonld-->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "SportsOrganization",
-        "@id": "https://dragongymphuket.com/#org",
-        "name": "Dragon Gym Taekwondo Phuket",
-        "alternateName": [
-          "ดราก้อนยิม เทควันโด ภูเก็ต",
-          "Dragon Taekwondo Phuket"
-        ],
-        "url": "https://dragongymphuket.com/",
-        "logo": "https://dragongymphuket.com/assets/logo.png",
-        "image": "https://dragongymphuket.com/assets/og-cover.jpg",
-        "sport": "Taekwondo",
-        "telephone": "+66869515115",
-        "sameAs": [
-          "https://www.facebook.com/dragongymtaekwondo",
-          "https://www.instagram.com/dragon_gym_taekwondo/"
-        ],
-        "location": [
-          {
-            "@id": "https://dragongymphuket.com/#suanluang"
-          },
-          {
-            "@id": "https://dragongymphuket.com/#limelight"
-          },
-          {
-            "@id": "https://dragongymphuket.com/#thalang"
-          }
-        ]
-      },
-      {
-        "@type": "SportsActivityLocation",
-        "@id": "https://dragongymphuket.com/#suanluang",
-        "name": "Dragon Gym Taekwondo — Suan Luang (HQ)",
-        "parentOrganization": {
-          "@id": "https://dragongymphuket.com/#org"
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SportsOrganization",
+      "@id": "https://dragongymphuket.com/#org",
+      "name": "Dragon Gym Taekwondo Phuket",
+      "alternateName": [
+        "ดราก้อนยิม เทควันโด ภูเก็ต",
+        "드래곤짐 태권도 푸켓",
+        "Dragon Taekwondo Phuket"
+      ],
+      "url": "https://dragongymphuket.com/",
+      "logo": "https://dragongymphuket.com/assets/logo.png",
+      "image": "https://dragongymphuket.com/assets/og-cover.jpg",
+      "sport": "Taekwondo",
+      "telephone": "+66869515115",
+      "sameAs": [
+        "https://www.facebook.com/dragongymtaekwondo",
+        "https://www.instagram.com/dragon_gym_taekwondo/"
+      ],
+      "location": [
+        {
+          "@id": "https://dragongymphuket.com/#suanluang"
         },
-        "telephone": "+66869515115",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "4/1 Virat Hongyok Rd (Suan Luang)",
-          "addressLocality": "Talat Nuea, Mueang Phuket",
-          "addressRegion": "Phuket",
-          "postalCode": "83000",
-          "addressCountry": "TH"
+        {
+          "@id": "https://dragongymphuket.com/#limelight"
         },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": 7.881482,
-          "longitude": 98.3751723
-        },
-        "hasMap": "https://www.google.com/maps/search/?api=1&query=7.881482,98.3751723&query_place_id=ChIJRR0aUOcxUDARZ1M5sZDEtws",
-        "openingHoursSpecification": [
-          {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": [
-              "Tuesday",
-              "Wednesday",
-              "Friday"
-            ],
-            "opens": "16:20",
-            "closes": "20:30"
-          },
-          {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": "Thursday",
-            "opens": "15:00",
-            "closes": "20:30"
-          },
-          {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": "Saturday",
-            "opens": "09:00",
-            "closes": "18:30"
-          },
-          {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": "Sunday",
-            "opens": "10:00",
-            "closes": "18:30"
-          }
-        ]
-      },
-      {
-        "@type": "SportsActivityLocation",
-        "@id": "https://dragongymphuket.com/#limelight",
-        "name": "Dragon Gym Taekwondo — Limelight",
-        "parentOrganization": {
-          "@id": "https://dragongymphuket.com/#org"
-        },
-        "telephone": "+66869515115",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Limelight Phuket, 2/23 Dibuk Rd",
-          "addressLocality": "Talat Yai, Mueang Phuket",
-          "addressRegion": "Phuket",
-          "postalCode": "83000",
-          "addressCountry": "TH"
-        },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": 7.8862402,
-          "longitude": 98.3919712
-        },
-        "hasMap": "https://www.google.com/maps/search/?api=1&query=7.8862402,98.3919712"
-      },
-      {
-        "@type": "SportsActivityLocation",
-        "@id": "https://dragongymphuket.com/#thalang",
-        "name": "Dragon Gym Taekwondo — Thalang",
-        "parentOrganization": {
-          "@id": "https://dragongymphuket.com/#org"
-        },
-        "telephone": "+66869515115",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Srisoonthorn Rd, Si Sunthon",
-          "addressLocality": "Thalang",
-          "addressRegion": "Phuket",
-          "postalCode": "83110",
-          "addressCountry": "TH"
-        },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": 7.9815713,
-          "longitude": 98.3543901
-        },
-        "hasMap": "https://www.google.com/maps/search/?api=1&query=7.9815713,98.3543901&query_place_id=ChIJv7B6QgA3UDARr1on4FwEXXw",
-        "openingHoursSpecification": [
-          {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": [
-              "Tuesday",
-              "Wednesday",
-              "Thursday",
-              "Friday"
-            ],
-            "opens": "16:20",
-            "closes": "20:30"
-          },
-          {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": "Saturday",
-            "opens": "09:00",
-            "closes": "17:00"
-          },
-          {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": "Sunday",
-            "opens": "10:00",
-            "closes": "17:00"
-          }
-        ]
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "What age can my child start taekwondo?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Kids Sport classes start from 2–3 years old. Basic taekwondo classes start from about 5 years old, with no upper age limit."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Does my child need experience?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. Basic classes start from zero and belt tests are held regularly."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How much does it cost?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Fees are monthly with unlimited classes at your branch. Please ask for current prices via LINE or phone."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Is the trial class really free?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. The first trial class is free — just send the child's name, age and preferred branch in advance."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Do we need to buy a uniform right away?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. Wear sportswear for the trial. After enrolling you can buy a dobok from the gym."
-            }
-          }
-        ]
+        {
+          "@id": "https://dragongymphuket.com/#thalang"
+        }
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://dragongymphuket.com/#website",
+      "url": "https://dragongymphuket.com/",
+      "name": "Dragon Gym Taekwondo Phuket",
+      "inLanguage": [
+        "th",
+        "en",
+        "ko"
+      ],
+      "publisher": {
+        "@id": "https://dragongymphuket.com/#org"
       }
-    ]
-  }
+    },
+    {
+      "@type": "SportsActivityLocation",
+      "@id": "https://dragongymphuket.com/#suanluang",
+      "name": "Dragon Gym Taekwondo — สาขาสวนหลวง (สำนักงานใหญ่)",
+      "url": "https://dragongymphuket.com/#branches",
+      "image": "https://dragongymphuket.com/assets/schedule-suanluang.webp",
+      "parentOrganization": {
+        "@id": "https://dragongymphuket.com/#org"
+      },
+      "telephone": "+66869515115",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "4/1 Virat Hongyok Rd (Suan Luang), Talat Nuea",
+        "addressLocality": "Mueang Phuket",
+        "addressRegion": "Phuket",
+        "postalCode": "83000",
+        "addressCountry": "TH"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 7.881482,
+        "longitude": 98.3751723
+      },
+      "hasMap": "https://www.google.com/maps/search/?api=1&query=7.881482,98.3751723&query_place_id=ChIJRR0aUOcxUDARZ1M5sZDEtws",
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Tuesday",
+            "Wednesday",
+            "Friday"
+          ],
+          "opens": "16:20",
+          "closes": "20:30"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Thursday",
+          "opens": "15:00",
+          "closes": "20:30"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Saturday",
+          "opens": "09:00",
+          "closes": "18:30"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Sunday",
+          "opens": "10:00",
+          "closes": "18:30"
+        }
+      ]
+    },
+    {
+      "@type": "SportsActivityLocation",
+      "@id": "https://dragongymphuket.com/#limelight",
+      "name": "Dragon Gym Taekwondo — สาขาไลม์ไลท์",
+      "url": "https://dragongymphuket.com/#branches",
+      "image": "https://dragongymphuket.com/assets/schedule-red.webp",
+      "parentOrganization": {
+        "@id": "https://dragongymphuket.com/#org"
+      },
+      "telephone": "+66869515115",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Limelight Phuket, 2/23 Dibuk Rd, Talat Yai",
+        "addressLocality": "Mueang Phuket",
+        "addressRegion": "Phuket",
+        "postalCode": "83000",
+        "addressCountry": "TH"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 7.8862402,
+        "longitude": 98.3919712
+      },
+      "hasMap": "https://www.google.com/maps?q=Limelight+Phuket,+2/23+Dibuk+Rd,+Tambon+Talat+Yai,+Mueang+Phuket+District,+Phuket+83000&ftid=0x305031f75a6dec53:0x2fee43914d396841",
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Tuesday",
+            "Wednesday",
+            "Thursday"
+          ],
+          "opens": "16:20",
+          "closes": "20:30"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Friday",
+          "opens": "15:15",
+          "closes": "20:30"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Saturday",
+            "Sunday"
+          ],
+          "opens": "10:00",
+          "closes": "17:00"
+        }
+      ]
+    },
+    {
+      "@type": "SportsActivityLocation",
+      "@id": "https://dragongymphuket.com/#thalang",
+      "name": "Dragon Gym Taekwondo — สาขาถลาง",
+      "url": "https://dragongymphuket.com/#branches",
+      "image": "https://dragongymphuket.com/assets/schedule-yellow.webp",
+      "parentOrganization": {
+        "@id": "https://dragongymphuket.com/#org"
+      },
+      "telephone": "+66869515115",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Srisoonthorn Rd (X9J3+JQ2), Si Sunthon, Thalang",
+        "addressLocality": "Phuket",
+        "addressRegion": "Phuket",
+        "postalCode": "83110",
+        "addressCountry": "TH"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 7.9815713,
+        "longitude": 98.3543901
+      },
+      "hasMap": "https://www.google.com/maps/search/?api=1&query=7.9815713,98.3543901&query_place_id=ChIJv7B6QgA3UDARr1on4FwEXXw",
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
+          "opens": "16:20",
+          "closes": "20:30"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Saturday",
+          "opens": "09:00",
+          "closes": "17:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Sunday",
+          "opens": "10:00",
+          "closes": "17:00"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://dragongymphuket.com/#faq",
+      "inLanguage": "th",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "เริ่มเรียนได้ตั้งแต่อายุเท่าไหร่?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "คลาสคิดส์สปอร์ตรับตั้งแต่ 2–3 ปี ส่วนคลาสเทควันโดพื้นฐานเริ่มได้ตั้งแต่ประมาณ 5 ปี ไม่จำกัดอายุสูงสุด"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ต้องมีพื้นฐานมาก่อนไหม?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ไม่ต้อง คลาสพื้นฐานสอนตั้งแต่ศูนย์ และมีสอบเลื่อนสายเป็นประจำ"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ค่าเรียนเท่าไหร่?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ค่าเรียนเป็นรายเดือน เรียนได้ไม่จำกัดครั้งในสาขาที่สมัคร กรุณาสอบถามราคาปัจจุบันทาง LINE หรือโทร"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ทดลองเรียนฟรีจริงไหม?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ใช่ ครั้งแรกทดลองเรียนฟรี แค่แจ้งชื่อ อายุ และสาขาที่สะดวกล่วงหน้า"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ต้องซื้อชุดเทควันโดเลยไหม?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ทดลองเรียนใส่ชุดกีฬาได้ เมื่อสมัครเรียนแล้วค่อยซื้อชุด (โดบก) กับทางยิม"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <!--/ssr:jsonld-->
+
+  <!-- 옛 공유 링크(?lang=en)와 저장된 언어 선택을 언어별 주소(/en/, /ko/)로 보낸다. 본문이 그려지기 전에 옮긴다 -->
+  <script>
+  (function () {
+    var h = document.documentElement, page = h.lang, root = h.getAttribute('data-root') || '';
+    var want = (location.search.match(/[?&]lang=(th|en|ko)(?:&|$)/) || [])[1];
+    if (!want && page === 'th') { try { want = localStorage.getItem('dgt-lang'); } catch (e) { /* 저장소 차단 환경 */ }
+    }
+    if (want && want !== page && /^(th|en|ko)$/.test(want)) location.replace((want === 'th' ? (root || './') : root + want + '/') + location.hash);
+  })();
   </script>
 </head>
 <body>
@@ -267,9 +337,9 @@
       </nav>
       <div class="nav__actions">
         <div class="lang" role="group" aria-label="Language">
-          <button type="button" data-set-lang="th" lang="th" aria-pressed="true">ไทย</button>
-          <button type="button" data-set-lang="en" lang="en" aria-pressed="false">EN</button>
-          <button type="button" data-set-lang="ko" lang="ko" aria-pressed="false">한국어</button>
+          <a href="./" data-set-lang="th" lang="th" hreflang="th" aria-current="true">ไทย</a>
+          <a href="en/" data-set-lang="en" lang="en" hreflang="en">EN</a>
+          <a href="ko/" data-set-lang="ko" lang="ko" hreflang="ko">한국어</a>
         </div>
         <a class="btn btn--gold btn--sm" href="#trial" data-magnetic data-i18n="nav.cta">จองทดลองเรียน</a>
         <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
@@ -303,10 +373,10 @@
           <a class="btn btn--ghost" href="#schedule" data-magnetic data-i18n="hero.cta2">ดูตารางเรียน</a>
         </div>
         <ul class="stats" aria-label="Key facts">
-          <li><strong data-count="10" data-suffix="+">0</strong><span data-i18n="stat.years">ปีที่เปิดสอน</span></li>
-          <li><strong data-count="3">0</strong><span data-i18n="stat.branches">สาขาในภูเก็ต</span></li>
-          <li><strong data-count="2">0</strong><span data-i18n="stat.seagames">เหรียญทองซีเกมส์ (ศิษย์เก่า)</span></li>
-          <li><strong data-count="2" data-suffix="y">0</strong><span data-i18n="stat.age">อายุเริ่มเรียน</span></li>
+          <li><strong data-count="10" data-suffix="+">10+</strong><span data-i18n="stat.years">ปีที่เปิดสอน</span></li>
+          <li><strong data-count="3">3</strong><span data-i18n="stat.branches">สาขาในภูเก็ต</span></li>
+          <li><strong data-count="2">2</strong><span data-i18n="stat.seagames">เหรียญทองซีเกมส์ (ศิษย์เก่า)</span></li>
+          <li><strong data-count="2" data-suffix="y">2y</strong><span data-i18n="stat.age">อายุเริ่มเรียน</span></li>
         </ul>
       </div>
       <a class="hero__scroll" href="#about" aria-label="Scroll down"><span data-i18n="hero.scroll">เลื่อนลง</span><i></i></a>
@@ -384,15 +454,50 @@
             <div class="coach__body">
               <p class="coach__role" data-i18n="team.coachRole">หัวหน้าโค้ช</p>
               <h3 class="coach__name" data-i18n="team.coachName">ยู ยงแท็ก (Yong Taek Yoo)</h3>
-              <ol class="timeline" id="coachTimeline"></ol>
+              <ol class="timeline" id="coachTimeline"><!--ssr:timeline--><li class="timeline__item">
+      <span class="timeline__year">2005</span>
+      <span class="timeline__text">โค้ชทีมเทควันโดมณฑลเจ้อเจียง ประเทศจีน</span></li><li class="timeline__item">
+      <span class="timeline__year">2006</span>
+      <span class="timeline__text">โค้ชทีมเทควันโดมหาวิทยาลัยฮันยาง · ใบอนุญาตครูฝึกระดับ 3 คุกกิวอน</span></li><li class="timeline__item">
+      <span class="timeline__year">2008–2010</span>
+      <span class="timeline__text">โค้ชทีมเทควันโดโรงเรียนมัธยมพุงแซง</span></li><li class="timeline__item is-now">
+      <span class="timeline__year">2011–<small>ปัจจุบัน</small></span>
+      <span class="timeline__text">หัวหน้าโค้ชทีมเทควันโดภูเก็ต (ดราก้อนเทควันโด)</span></li><li class="timeline__item">
+      <span class="timeline__year">2019</span>
+      <span class="timeline__text">โค้ชทีมชาติไทย เทควันโด</span></li><li class="timeline__item">
+      <span class="timeline__year">2021</span>
+      <span class="timeline__text">เลื่อนเป็นสายดำดั้ง 7</span></li><li class="timeline__item is-now">
+      <span class="timeline__year">2023–<small>ปัจจุบัน</small></span>
+      <span class="timeline__text">หัวหน้าผู้ฝึกสอนทีมชาติไทย พาราเทควันโด</span></li><!--/ssr:timeline--></ol>
             </div>
           </article>
           <div class="athletes" data-reveal>
             <!-- 코치진: 유영택·타나크릿 코치 (최영석 총감독은 승단 심사위원진) -->
             <h3 class="h3 athletes__title" data-i18n="team.staffTitle">ทีมโค้ช</h3>
-            <div class="staff" id="staffCards"></div>
+            <div class="staff" id="staffCards"><!--ssr:staff--><article class="mentor" data-tag="7th DAN">
+      <picture class="mentor__photo"><img src="assets/team/yoo.webp" alt="Coach Yong Taek Yoo" width="300" height="300" loading="lazy" decoding="async"></picture>
+      <div class="mentor__body"><p class="mentor__role">หัวหน้าโค้ช · ดราก้อนยิมตั้งแต่ปี 2011</p><h4 class="mentor__name">โค้ชยู ยงแท็ก</h4>
+        <ul class="mentor__items"><li>สายดำดั้ง 7 (2021)</li><li>โค้ชทีมชาติไทย (2019)</li><li>หัวหน้าผู้ฝึกสอนทีมชาติไทย พาราเทควันโด (2023–)</li></ul></div></article><article class="mentor" data-tag="SEA GAMES GOLD ×2">
+      <picture class="mentor__photo"><img src="assets/team/thanakrit.webp" alt="Coach Thanakrit Yodrak" width="300" height="300" loading="lazy" decoding="async"></picture>
+      <div class="mentor__body"><p class="mentor__role">โค้ช · ศิษย์เก่าดราก้อนยิมและนักกีฬาทีมชาติไทย</p><h4 class="mentor__name">โค้ชธนกฤต ยอดรัก</h4>
+        <ul class="mentor__items"><li>เหรียญทองซีเกมส์ 2021 และ 2023</li><li>ชิงแชมป์เอเชียรุ่นจูเนียร์ 2017 — เหรียญทองแดง</li><li>เติบโตจากดราก้อนยิม และกลับมาสอนรุ่นน้องที่นี่</li></ul></div></article><!--/ssr:staff--></div>
             <h3 class="h3 athletes__title" data-i18n="team.athletesTitle">นักกีฬาทีมชาติจากดราก้อนยิม</h3>
-            <ul class="athletes__list" id="athleteList"></ul>
+            <ul class="athletes__list" id="athleteList"><!--ssr:athletes--><li class="athlete athlete--gold">
+      <picture class="athlete__photo"><img src="assets/uploads/athletes-20261029113941-llma.webp" alt="Thanakrit Yodrak" width="300" height="300" loading="lazy" decoding="async"></picture>
+      <div class="athlete__body"><h4 class="athlete__name">ธนกฤต ยอดรัก</h4>
+        <ul class="athlete__items"><li>ชิงแชมป์เอเชียรุ่นจูเนียร์ 2017 — เหรียญทองแดง</li><li>เหรียญทอง 2017</li><li>ซีเกมส์ 2021 และ 2023 — เหรียญทอง</li></ul></div></li><li class="athlete">
+      <picture class="athlete__photo"><img src="assets/uploads/athletes-20261029113527-7sdf.webp" alt="Weerapat Krairiksh" width="300" height="300" loading="lazy" decoding="async"></picture>
+      <div class="athlete__body"><h4 class="athlete__name">วีรภัทร ไกรฤกษ์</h4>
+        <ul class="athlete__items"><li>ยูธโอลิมปิกเกมส์ 2018</li><li>เจจู โคเรียโอเพ่น 2018</li></ul></div></li><li class="athlete">
+      <picture class="athlete__photo"><img src="assets/uploads/athletes-20261029114010-9j6b.webp" alt="Chayarin Hokcharasri" width="300" height="300" loading="lazy" decoding="async"></picture>
+      <div class="athlete__body"><h4 class="athlete__name">ชยรินทร์ หอกจรัสศรี</h4>
+        <ul class="athlete__items"><li>เจจู โคเรียโอเพ่น 2018</li><li>เบลเยียมโอเพ่น 2018</li></ul></div></li><li class="athlete">
+      <picture class="athlete__photo"><img src="assets/team/saito.webp" alt="Shin Saito" width="300" height="300" loading="lazy" decoding="async"></picture>
+      <div class="athlete__body"><h4 class="athlete__name">ชิน ไซโตะ</h4>
+        <ul class="athlete__items"><li>ทีมชาติญี่ปุ่น</li><li>ชิงแชมป์เอเชียรุ่นจูเนียร์ 2017</li></ul></div></li><li class="athlete">
+      <picture class="athlete__photo"><img src="assets/uploads/athletes-20261029114035-suno.webp" alt="Nutnicha Saimuang" width="300" height="300" loading="lazy" decoding="async"></picture>
+      <div class="athlete__body"><h4 class="athlete__name">ณัฐณิชา สายเมือง</h4>
+        <ul class="athlete__items"><li>ชิงแชมป์โลก 2022 โซเฟีย</li></ul></div></li><!--/ssr:athletes--></ul>
           </div>
         </div>
         <!-- 승단 심사위원진 (도장 확인 2026-10-29) -->
@@ -404,7 +509,13 @@
               <p class="judges__lead" data-i18n="team.judgesLead">การสอบเลื่อนสายของดราก้อนยิมประเมินโดยโค้ชทีมชาติไทย</p>
             </div>
           </div>
-          <ul class="judges__list" id="judgeList"></ul>
+          <ul class="judges__list" id="judgeList"><!--ssr:judges--><li class="judge">
+      <picture class="judge__photo"><img src="assets/uploads/judges-20261029090155-pouz.webp" alt="Chatchai Choi (Choi Young-seok)" width="300" height="300" loading="lazy" decoding="async"></picture>
+      <h4 class="judge__name">ชัชชัย ชเว</h4><p class="judge__role">หัวหน้าผู้ฝึกสอนทีมชาติไทย</p><p class="judge__note">หัวหน้าผู้ฝึกสอนตั้งแต่ปี 2002</p></li><li class="judge">
+      <picture class="judge__photo"><img src="assets/team/park.webp" alt="Park Hee-gang" width="300" height="300" loading="lazy" decoding="async"></picture>
+      <h4 class="judge__name">ปาร์ค ฮีคัง</h4><p class="judge__role">โค้ชทีมชาติไทย</p><p class="judge__note">เหรียญทองเอเชียนเกมส์ 1998 กรุงเทพฯ</p></li><li class="judge">
+      <picture class="judge__photo"><img src="assets/team/yoo.webp" alt="Yong Taek Yoo" width="300" height="300" loading="lazy" decoding="async"></picture>
+      <h4 class="judge__name">ยู ยงแท็ก</h4><p class="judge__role">หัวหน้าโค้ชดราก้อนยิม · ดั้ง 7</p><p class="judge__note">อดีตโค้ชทีมชาติไทย (2019)</p></li><!--/ssr:judges--></ul>
         </div>
       </div>
     </section>
@@ -455,7 +566,43 @@
           <p class="lead" data-i18n="branches.lead">คลิกที่สาขาหรือหมุดบนแผนที่เพื่อดูที่อยู่ เวลาเปิด และเส้นทาง สาขาหลักคือสวนหลวง</p>
         </div>
         <div class="branches__layout">
-          <div class="branch-list" id="branchList" role="tablist" aria-label="Branches"></div>
+          <div class="branch-list" id="branchList" role="tablist" aria-label="Branches"><!--ssr:branches--><div class="branch is-active" role="tab" tabindex="0" aria-selected="true" data-branch="suanluang" id="branch-suanluang">
+        <div class="branch__head"><span class="branch__name">สาขาสวนหลวง (สำนักงานใหญ่)</span><span class="branch__badge">สาขาหลัก</span></div>
+        <p class="branch__addr">4/1 ถ.วิรัชหงษ์หยก (สวนหลวง) ต.ตลาดเหนือ อ.เมือง จ.ภูเก็ต 83000</p>
+        <div class="branch__meta">
+          
+          <span class="branch__rating">★ 4.8 <small>(16 รีวิว)</small></span>
+        </div>
+        <div class="branch__actions">
+          <a href="tel:+66869515115">โทร 086 951 5115</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=7.881482,98.3751723&amp;destination_place_id=ChIJRR0aUOcxUDARZ1M5sZDEtws" target="_blank" rel="noopener">นำทาง</a>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=7.881482,98.3751723&amp;query_place_id=ChIJRR0aUOcxUDARZ1M5sZDEtws" target="_blank" rel="noopener">เปิดใน Google Maps</a>
+        </div>
+      </div><div class="branch" role="tab" tabindex="0" aria-selected="false" data-branch="limelight" id="branch-limelight">
+        <div class="branch__head"><span class="branch__name">สาขาไลม์ไลท์</span></div>
+        <p class="branch__addr">ไลม์ไลท์ ภูเก็ต 2/23 ถ.ดีบุก ต.ตลาดใหญ่ อ.เมือง จ.ภูเก็ต 83000</p>
+        <div class="branch__meta">
+          
+          
+        </div>
+        <div class="branch__actions">
+          <a href="tel:+66869515115">โทร 086 951 5115</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=7.8862402,98.3919712" target="_blank" rel="noopener">นำทาง</a>
+          <a href="https://www.google.com/maps?q=Limelight+Phuket,+2/23+Dibuk+Rd,+Tambon+Talat+Yai,+Mueang+Phuket+District,+Phuket+83000&amp;ftid=0x305031f75a6dec53:0x2fee43914d396841" target="_blank" rel="noopener">เปิดใน Google Maps</a>
+        </div>
+      </div><div class="branch" role="tab" tabindex="0" aria-selected="false" data-branch="thalang" id="branch-thalang">
+        <div class="branch__head"><span class="branch__name">สาขาถลาง</span></div>
+        <p class="branch__addr">ถ.ศรีสุนทร (X9J3+JQ2) ต.ศรีสุนทร อ.ถลาง จ.ภูเก็ต 83110</p>
+        <div class="branch__meta">
+          
+          <span class="branch__rating">★ 5.0 <small>(5 รีวิว)</small></span>
+        </div>
+        <div class="branch__actions">
+          <a href="tel:+66869515115">โทร 086 951 5115</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=7.9815713,98.3543901&amp;destination_place_id=ChIJv7B6QgA3UDARr1on4FwEXXw" target="_blank" rel="noopener">นำทาง</a>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=7.9815713,98.3543901&amp;query_place_id=ChIJv7B6QgA3UDARr1on4FwEXXw" target="_blank" rel="noopener">เปิดใน Google Maps</a>
+        </div>
+      </div><!--/ssr:branches--></div>
           <div class="map-stack">
             <div class="map-overview" id="overviewMap" aria-label="Map of all branches"></div>
             <div class="map-detail">
@@ -495,6 +642,29 @@
           <figcaption data-i18n="sched.zoom">แตะเพื่อขยายโปสเตอร์</figcaption>
         </figure>
         </div>
+        <!-- 전 지점 주간 시간표를 글자로 — 위 탭 시간표는 스크립트가 그리므로, 스크립트를 돌리지 않는 검색엔진·AI 도 읽게 HTML 에 둔다 -->
+        <details class="sched-all">
+          <summary data-i18n="sched.all">ตารางเรียนทุกสาขาทั้งสัปดาห์ (แบบข้อความ)</summary>
+          <div class="sched-all__body" id="schedAllBody"><!--ssr:timetable--><section class="sched-all__branch">
+        <h4>สาขาสวนหลวง (สำนักงานใหญ่) <small>ตัวเมืองภูเก็ต</small></h4>
+        <p class="sched-all__addr">4/1 ถ.วิรัชหงษ์หยก (สวนหลวง) ต.ตลาดเหนือ อ.เมือง จ.ภูเก็ต 83000 · <a href="tel:+66869515115">086 951 5115</a> · <a href="tel:+66993699565">099 369 9565</a></p>
+        <table>
+          <tbody><tr><th scope="row">วันจันทร์</th><td>ไม่มีคลาสในวันนี้</td></tr><tr><th scope="row">วันอังคาร</th><td>16:20–17:20 พื้นฐาน<br>17:30–18:30 พื้นฐาน<br>18:30–20:30 นักกีฬา</td></tr><tr><th scope="row">วันพุธ</th><td>16:20–17:20 พื้นฐาน<br>17:30–18:30 พื้นฐาน<br>18:30–20:30 นักกีฬา</td></tr><tr><th scope="row">วันพฤหัสบดี</th><td>15:00–16:00 คิดส์สปอร์ต (3–5 y)<br>16:20–17:20 พื้นฐาน<br>17:30–18:30 พื้นฐาน<br>18:30–20:30 นักกีฬา</td></tr><tr><th scope="row">วันศุกร์</th><td>16:20–17:20 พื้นฐาน<br>17:30–18:30 พื้นฐาน<br>18:30–20:30 นักกีฬา</td></tr><tr><th scope="row">วันเสาร์</th><td>09:00–10:00 คิดส์สปอร์ต (3–5 y)<br>10:00–11:00 กายกรรม (Gymnastics + Demo kick)<br>11:15–12:15 พื้นฐาน<br>14:00–15:00 พื้นฐาน<br>15:30–17:30 นักกีฬา<br>16:30–18:30 นักกีฬา</td></tr><tr><th scope="row">วันอาทิตย์</th><td>10:00–11:00 พื้นฐาน<br>11:15–12:15 พื้นฐาน<br>14:00–15:00 พื้นฐาน<br>15:30–17:30 นักกีฬา<br>16:30–18:30 นักกีฬา</td></tr></tbody>
+        </table>
+      </section><section class="sched-all__branch">
+        <h4>สาขาไลม์ไลท์ <small>เมืองเก่าภูเก็ต</small></h4>
+        <p class="sched-all__addr">ไลม์ไลท์ ภูเก็ต 2/23 ถ.ดีบุก ต.ตลาดใหญ่ อ.เมือง จ.ภูเก็ต 83000 · <a href="tel:+66869515115">086 951 5115</a> · <a href="tel:+66993652365">099 365 2365</a></p>
+        <table>
+          <tbody><tr><th scope="row">วันจันทร์</th><td>ไม่มีคลาสในวันนี้</td></tr><tr><th scope="row">วันอังคาร</th><td>16:20–17:20 พื้นฐาน<br>17:30–18:30 พื้นฐาน<br>18:30–20:30 นักกีฬา</td></tr><tr><th scope="row">วันพุธ</th><td>16:20–17:20 พื้นฐาน<br>17:30–18:30 พื้นฐาน<br>18:30–20:30 นักกีฬา</td></tr><tr><th scope="row">วันพฤหัสบดี</th><td>16:20–17:20 พื้นฐาน<br>17:30–18:30 พื้นฐาน<br>18:30–20:30 นักกีฬา</td></tr><tr><th scope="row">วันศุกร์</th><td>15:15–15:45 คิดส์สปอร์ต (2–4 y)<br>16:20–17:20 พื้นฐาน<br>17:30–18:30 พื้นฐาน<br>18:30–20:30 นักกีฬา</td></tr><tr><th scope="row">วันเสาร์</th><td>10:00–10:30 กายกรรม<br>10:30–11:00 กายกรรม<br>11:15–12:15 พื้นฐาน<br>14:00–15:00 พื้นฐาน<br>15:00–17:00 นักกีฬา</td></tr><tr><th scope="row">วันอาทิตย์</th><td>10:00–10:30 คิดส์สปอร์ต (2–4 y)<br>10:30–11:00 คิดส์สปอร์ต (2–4 y)<br>11:15–12:15 พื้นฐาน<br>14:00–15:00 พื้นฐาน<br>15:00–17:00 นักกีฬา</td></tr></tbody>
+        </table>
+      </section><section class="sched-all__branch">
+        <h4>สาขาถลาง <small>ถลาง</small></h4>
+        <p class="sched-all__addr">ถ.ศรีสุนทร (X9J3+JQ2) ต.ศรีสุนทร อ.ถลาง จ.ภูเก็ต 83110 · <a href="tel:+66869515115">086 951 5115</a> · <a href="tel:+66880082331">088 008 2331</a></p>
+        <table>
+          <tbody><tr><th scope="row">วันจันทร์</th><td>ไม่มีคลาสในวันนี้</td></tr><tr><th scope="row">วันอังคาร</th><td>16:20–17:20 กายกรรม (Lv 1–2)<br>17:30–18:30 กายกรรม (Lv 3–4)<br>18:30–20:30 นักกีฬา</td></tr><tr><th scope="row">วันพุธ</th><td>16:20–17:20 พื้นฐาน<br>17:30–18:30 พื้นฐาน<br>18:30–20:30 นักกีฬา</td></tr><tr><th scope="row">วันพฤหัสบดี</th><td>16:20–17:20 พื้นฐาน<br>17:30–18:30 พื้นฐาน<br>18:30–20:30 นักกีฬา</td></tr><tr><th scope="row">วันศุกร์</th><td>16:20–17:20 พื้นฐาน<br>17:30–18:30 พื้นฐาน<br>18:30–20:30 นักกีฬา</td></tr><tr><th scope="row">วันเสาร์</th><td>09:00–09:30 คิดส์สปอร์ต (2–4 y)<br>09:30–10:00 คิดส์สปอร์ต (2–4 y)<br>10:00–11:00 พื้นฐาน<br>11:15–12:15 กายกรรม (Lv 1–2)<br>14:00–15:00 พื้นฐาน<br>15:00–17:00 นักกีฬา</td></tr><tr><th scope="row">วันอาทิตย์</th><td>10:00–11:00 พื้นฐาน<br>11:15–12:15 กายกรรม (Lv 3–4)<br>14:00–15:00 พื้นฐาน<br>15:00–17:00 นักกีฬา</td></tr></tbody>
+        </table>
+      </section><!--/ssr:timetable--></div>
+        </details>
       </div>
     </section>
 
@@ -552,7 +722,7 @@
               <li data-i18n="trial.bring3">ผู้ปกครองนั่งชมข้างสนามได้</li>
             </ul>
           </div>
-          <div class="trial__phones" id="trialPhones"></div>
+          <div class="trial__phones" id="trialPhones"><!--ssr:phones--><a href="tel:+66869515115"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.6 3.6a1 1 0 0 1-.25 1l-2.25 2.2z"/></svg>086 951 5115 <small>เบอร์หลัก</small></a><a href="tel:+66993699565"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.6 3.6a1 1 0 0 1-.25 1l-2.25 2.2z"/></svg>099 369 9565 <small>สาขาสวนหลวง</small></a><a href="tel:+66993652365"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.6 3.6a1 1 0 0 1-.25 1l-2.25 2.2z"/></svg>099 365 2365 <small>ครูฝ้าย</small></a><a href="tel:+66880082331"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.6 3.6a1 1 0 0 1-.25 1l-2.25 2.2z"/></svg>088 008 2331 <small>ครูบาส</small></a><!--/ssr:phones--></div>
         </div>
         <!-- 문의는 채팅 앱으로 바로 연결 (모바일: 버튼이 앱을 연다 / PC: QR 을 휴대폰으로 스캔) -->
         <div class="contact" data-reveal>
@@ -613,7 +783,7 @@
       </div>
       <div>
         <h4 data-i18n="footer.branches">สาขา</h4>
-        <ul id="footerBranches"></ul>
+        <ul id="footerBranches"><!--ssr:footerBranches--><li><a href="https://www.google.com/maps/search/?api=1&amp;query=7.881482,98.3751723&amp;query_place_id=ChIJRR0aUOcxUDARZ1M5sZDEtws" target="_blank" rel="noopener">สาขาสวนหลวง (สำนักงานใหญ่)</a></li><li><a href="https://www.google.com/maps?q=Limelight+Phuket,+2/23+Dibuk+Rd,+Tambon+Talat+Yai,+Mueang+Phuket+District,+Phuket+83000&amp;ftid=0x305031f75a6dec53:0x2fee43914d396841" target="_blank" rel="noopener">สาขาไลม์ไลท์</a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=7.9815713,98.3543901&amp;query_place_id=ChIJv7B6QgA3UDARr1on4FwEXXw" target="_blank" rel="noopener">สาขาถลาง</a></li><!--/ssr:footerBranches--></ul>
       </div>
       <div>
         <h4 data-i18n="footer.contact">ติดต่อ</h4>
@@ -652,7 +822,8 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" referrerpolicy="no-referrer" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js" defer></script>
-  <script src="data.js?v=27" defer></script>
-  <script src="main.js?v=28" defer></script>
+  <script src="data.js?v=28" defer></script>
+  <script src="render.js?v=1" defer></script>
+  <script src="main.js?v=29" defer></script>
 </body>
 </html>

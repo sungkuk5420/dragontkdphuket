@@ -61,7 +61,7 @@ add(
   '',
   `> ${t('hero.lead')} Thai name: ดราก้อนยิม เทควันโด ภูเก็ต. Korean name: 드래곤짐 태권도 푸켓.`,
   '',
-  `This file is a plain-text summary of ${url} for AI assistants and search engines. It is generated from the same data the website displays. The website is in Thai by default; English: ${url}?lang=en, Korean: ${url}?lang=ko.`,
+  `This file is a plain-text summary of ${url} for AI assistants and search engines. It is generated from the same data the website displays. The website is in Thai by default; English: ${url}en/, Korean: ${url}ko/.`,
   '',
   '## About',
   '',

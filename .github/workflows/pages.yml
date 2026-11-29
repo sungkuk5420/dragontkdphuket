@@ -27,8 +27,8 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
       - name: JS 문법 검사
@@ -37,7 +37,9 @@ jobs:
           node --check site/data.js
       - name: Chrome 준비
         id: chrome
-        uses: browser-actions/setup-chrome@v1
+        uses: browser-actions/setup-chrome@v2
+        with:
+          chrome-version: latest   # v2 기본값은 stable 로 바뀌었다. v1 때와 같은 최신 빌드를 유지한다
       - name: 페이스북 최신 게시물 수집
         id: feed
         continue-on-error: true
@@ -54,9 +56,13 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "chore(feed): 페이스북 최신 게시물 갱신"
           git push
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      # AI 크롤러용 요약. 관리자 페이지에서 고친 지점·시간표·코치진이 배포본에 바로 반영되게 매번 다시 만든다.
+      # (레포의 site/llms.txt 는 되돌려 커밋하지 않는다 — 배포본이 기준이다.)
+      - name: llms.txt 생성
+        run: node scripts/build-llms.mjs
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: site
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

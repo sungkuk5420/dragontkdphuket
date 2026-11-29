@@ -18,50 +18,32 @@
   if (hasST) gsap.registerPlugin(ScrollTrigger);
   if (reduceMotion || !hasGsap) document.documentElement.classList.add('no-motion');
 
-  /* ---------- 언어: 기본 태국어, 버튼·?lang= 으로 en/ko ---------- */
+  /* ---------- 언어: 주소가 곧 언어다 — / 태국어, /en/ 영어, /ko/ 한국어 ----------
+   * 언어별 HTML 은 scripts/build-pages.mjs 가 미리 만들어 둔다(검색엔진·AI 크롤러가 스크립트 없이 읽도록).
+   * 그래서 언어 버튼은 화면 치환이 아니라 그 언어 주소로 가는 링크다. 옛 ?lang= 링크와 저장된 선택의
+   * 이동은 index.html <head> 의 인라인 스크립트가 맡는다(본문이 그려지기 전에 옮겨 깜빡임을 없앤다). */
   const LANGS = ['th', 'en', 'ko'];
   const BASE = 'th'; // HTML 원문 언어. 다른 언어는 data.js 사전으로 치환
-  let lang = BASE;
-  try { const s = localStorage.getItem('dgt-lang'); if (LANGS.includes(s)) lang = s; } catch { /* 저장소 차단 환경 */ }
-  const qLang = new URLSearchParams(location.search).get('lang'); // ?lang=ko 공유 링크용
-  if (LANGS.includes(qLang)) lang = qLang;
-  const t = (key) => (D.i18n[lang] && D.i18n[lang][key]) ?? D.i18n[BASE][key] ?? key;
-  // 관리자 페이지에서 비워 둔 언어는 빈 문자열로 저장되므로 빈 값도 다른 언어로 대체한다
-  const L = (obj) => (obj && typeof obj === 'object' ? [lang, BASE, 'en', 'ko'].map((k) => obj[k]).find((v) => v != null && v !== '') ?? '' : obj);
-  const LL = (obj) => [lang, BASE, 'en', 'ko'].map((k) => obj[k]).find((v) => Array.isArray(v) && v.length) || [];
+  const ROOT = document.documentElement.dataset.root || ''; // 사이트 루트까지의 상대경로 ('' 또는 '../')
+  const lang = LANGS.includes(document.documentElement.lang) ? document.documentElement.lang : BASE;
+  const R = window.DGT_RENDER(D, lang, ROOT); // 화면 조각 렌더러 (render.js — 사전 렌더링과 공용)
+  const { t, L, esc, asset, toMin } = R;
 
+  // 사전 렌더링된 페이지에서는 이미 같은 글자가 들어 있다. 사전(data.js)만 고치고 빌드를 안 돌렸을 때의 안전망
   function applyLang() {
-    document.documentElement.lang = lang;
     const dict = D.i18n[lang] || {};
-    $$('[data-i18n]').forEach((el) => {
-      const key = el.dataset.i18n;
-      if (el.dataset.i18nOrig === undefined) el.dataset.i18nOrig = el.innerHTML;
-      if (lang === BASE || dict[key] === undefined) el.innerHTML = el.dataset.i18nOrig;
-      else el.textContent = dict[key];
-    });
-    $$('[data-i18n-ph]').forEach((el) => {
-      const key = el.dataset.i18nPh;
-      if (el.dataset.i18nOrig === undefined) el.dataset.i18nOrig = el.placeholder;
-      el.placeholder = (lang !== BASE && dict[key]) || el.dataset.i18nOrig;
-    });
-    $$('[data-set-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.setLang === lang)));
-    // 언어 의존 렌더링 재실행
+    if (lang !== BASE) $$('[data-i18n]').forEach((el) => { const v = dict[el.dataset.i18n]; if (v !== undefined) el.textContent = v; });
+    // 언어 의존 렌더링
     renderBranches(); renderSchedule(); renderTrialOptions(); renderFooterBranches(); renderFeed(); renderFeedUpdated(); renderTeam();
   }
-  // 주소창을 현재 언어와 맞춘다: 태국어(기본)는 파라미터 없이, en/ko 는 ?lang= 을 붙여 그대로 공유 가능하게
-  function syncLangUrl() {
-    const url = new URL(location.href);
-    if (lang === BASE) url.searchParams.delete('lang');
-    else url.searchParams.set('lang', lang);
-    if (url.href !== location.href) history.replaceState(history.state, '', url);
-  }
-  $$('[data-set-lang]').forEach((b) => b.addEventListener('click', () => {
-    if (b.dataset.setLang === lang) return;
-    lang = b.dataset.setLang;
-    try { localStorage.setItem('dgt-lang', lang); } catch { /* 무시 */ }
-    applyLang();
-    syncLangUrl();
+  // 고른 언어를 기억해 두면 다음에 / 로 들어왔을 때 그 언어 주소로 보낸다
+  $$('a[data-set-lang]').forEach((a) => a.addEventListener('click', () => {
+    try { localStorage.setItem('dgt-lang', a.dataset.setLang); } catch { /* 저장소 차단 환경 */ }
   }));
+  // 옛 공유 링크의 ?lang= 은 언어 주소로 옮겨진 뒤에는 필요 없다
+  if (new URLSearchParams(location.search).has('lang')) {
+    const url = new URL(location.href); url.searchParams.delete('lang'); history.replaceState(history.state, '', url);
+  }
 
   /* ---------- 태국 시간 ---------- */
   function bangkokNow() {
@@ -71,18 +53,6 @@
     const h = Number(get('hour')) % 24, m = Number(get('minute'));
     return { day: DAYS.includes(wd) ? wd : 'mon', minutes: h * 60 + m };
   }
-  const toMin = (hhmm) => { const [h, m] = hhmm.split(':').map(Number); return h * 60 + m; };
-
-  /* 지점별 요일 영업시간 (시간표에서 유도) */
-  function hoursFor(branch, day) {
-    const slots = branch.schedule.filter((s) => s.d === day);
-    if (!slots.length) return null;
-    const open = slots.reduce((a, s) => (toMin(s.s) < toMin(a) ? s.s : a), slots[0].s);
-    const close = slots.reduce((a, s) => (toMin(s.e) > toMin(a) ? s.e : a), slots[0].e);
-    return { open, close };
-  }
-  const fmtPhone = (n) => n.replace(/^(\d{3})(\d{3})(\d{4})$/, '$1 $2 $3');
-  const telHref = (n) => 'tel:+66' + n.replace(/^0/, '');
 
   /* ---------- 내비 ---------- */
   const nav = $('#nav'), burger = $('#burger'), navLinks = $('#navLinks');
@@ -193,7 +163,9 @@
   $$('[data-count]').forEach((el) => {
     const target = Number(el.dataset.count), suffix = el.dataset.suffix || '';
     const set = (v) => { el.textContent = Math.round(v) + suffix; };
+    // HTML 에는 실제 값이 적혀 있다(스크립트 없이도 보이게). 애니메이션을 할 때만 0 에서 시작한다
     if (!hasGsap || reduceMotion) { set(target); return; }
+    set(0);
     const obj = { v: 0 };
     gsap.to(obj, { v: target, duration: 1.4, delay: 1.1, ease: 'power3.out', onUpdate: () => set(obj.v) });
   });
@@ -224,36 +196,12 @@
   let activeBranch = D.branches[0].id;
   let overview = null, markers = {};
   const branchById = (id) => D.branches.find((b) => b.id === id);
-  // placeId 가 없는 지점(몰 안 도장 등)은 장소 검색어로 연다
-  const mapsOpenUrl = (b) => b.mapsUrl || (b.placeId
-    ? `https://www.google.com/maps/search/?api=1&query=${b.lat},${b.lng}&query_place_id=${b.placeId}`
-    : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b.mapsQuery || `${b.lat},${b.lng}`)}`);
-  const mapsDirUrl = (b) => `https://www.google.com/maps/dir/?api=1&destination=${b.lat},${b.lng}${b.placeId ? `&destination_place_id=${b.placeId}` : ''}`;
   const embedUrl = (b) => `https://maps.google.com/maps?q=${b.lat},${b.lng}&z=16&hl=${lang}&output=embed`; // hl 은 th/en/ko 모두 지원
 
   function renderBranches() {
     const list = $('#branchList');
     if (!list) return;
-    const now = bangkokNow();
-    list.innerHTML = D.branches.map((b) => {
-      const hrs = hoursFor(b, now.day);
-      const isOpen = hrs && now.minutes >= toMin(hrs.open) && now.minutes < toMin(hrs.close);
-      const hoursTxt = hrs ? `${t('openHours')} ${hrs.open}–${hrs.close}` : t('closedDay');
-      // 카드 안에 링크(전화·길찾기)가 있어 button 대신 div[role=tab] + 키보드 처리
-      return `<div class="branch${b.id === activeBranch ? ' is-active' : ''}" role="tab" tabindex="0" aria-selected="${b.id === activeBranch}" data-branch="${b.id}" id="branch-${b.id}">
-        <div class="branch__head"><span class="branch__name">${L(b.name)}</span>${b.main ? `<span class="branch__badge">${t('mainBadge')}</span>` : ''}</div>
-        <p class="branch__addr">${L(b.address)}</p>
-        <div class="branch__meta">
-          <span class="${isOpen ? 'open' : 'closed'}">${t('today')}: ${hoursTxt}</span>
-          ${b.rating && b.rating.score ? `<span class="branch__rating">★ ${b.rating.score.toFixed(1)} <small>(${b.rating.count} ${t('reviews')})</small></span>` : ''}
-        </div>
-        <div class="branch__actions">
-          <a href="${telHref(b.phones[0].number)}">${t('call')} ${fmtPhone(b.phones[0].number)}</a>
-          <a href="${mapsDirUrl(b)}" target="_blank" rel="noopener">${t('directions')}</a>
-          <a href="${mapsOpenUrl(b)}" target="_blank" rel="noopener">${t('openMaps')}</a>
-        </div>
-      </div>`;
-    }).join('');
+    list.innerHTML = R.branchCards(activeBranch, bangkokNow());
     $$('.branch', list).forEach((card) => {
       card.addEventListener('click', (e) => { if (e.target.closest('a')) return; selectBranch(card.dataset.branch, true); });
       card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectBranch(card.dataset.branch, true); } });
@@ -304,7 +252,7 @@
     }).join('');
     $$('.tab', dt).forEach((el) => el.addEventListener('click', () => { schedDay = el.dataset.d; renderSchedule(); }));
 
-    const slots = b.schedule.filter((s) => s.d === schedDay).sort((a, c) => toMin(a.s) - toMin(c.s) || toMin(a.e) - toMin(c.e));
+    const slots = b.schedule.filter((s) => s.d === schedDay).sort(R.bySlotTime);
     const isToday = schedDay === now.day;
     let nextFound = false, nowCount = 0;
     list.innerHTML = slots.length ? slots.map((s) => {
@@ -331,12 +279,16 @@
     // 포스터는 항상 보이고, 누르면 라이트박스로 확대
     // 포스터 경로는 관리자 페이지가 저장한 전체 경로(확장자 포함)
     const posterImg = $('#schedPoster');
-    if (posterImg && posterImg.dataset.src !== b.poster) {
-      posterImg.dataset.src = b.poster;
-      posterImg.src = b.poster;
+    const poster = asset(b.poster);
+    if (posterImg && posterImg.dataset.src !== poster) {
+      posterImg.dataset.src = poster;
+      posterImg.src = poster;
     }
     if (posterImg) posterImg.alt = `${L(b.name)} — ${t('sched.poster')}`;
-    $('#posterBtn').onclick = () => openLightbox(b.poster, `${L(b.name)} — ${t('sched.poster')}`);
+    $('#posterBtn').onclick = () => openLightbox(poster, `${L(b.name)} — ${t('sched.poster')}`);
+    // 전 지점 주간 시간표(글자) — HTML 에 미리 들어 있고, 관리자 수정이 반영되도록 여기서 다시 그린다
+    const all = $('#schedAllBody');
+    if (all && all.dataset.done !== '1') { all.innerHTML = R.timetableAll(); all.dataset.done = '1'; }
   }
   setInterval(() => { renderSchedule(); renderBranches(); }, 60 * 1000);
 
@@ -347,7 +299,6 @@
   const feedEl = $('#feed');
   const FEED_MAX = 9;
   let feedPosts = [];
-  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const fmtText = (s) => esc(s).replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>').replace(/\n/g, '<br>');
   const ICON_FB = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4v2H7v4h3v6h4v-6h3l1-4h-4V8.5c0-.3.2-.5.5-.5z"/></svg>';
   const PLAY = '<span class="reel__play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>';
@@ -366,7 +317,7 @@
     const rest = total - shown.length;
     return `<div class="post__photos post__photos--${shown.length}">${shown.map((im, k) => `
       <button type="button" class="post__ph" data-post="${pi}" data-idx="${k}" aria-label="${esc(t('fb.openPhoto'))} ${k + 1}/${total}">
-        <img src="${im.src}" alt="${esc(im.alt || '')}" loading="lazy" decoding="async"${k === 0 && im.w ? ` width="${im.w}" height="${im.h}"` : ''}>
+        <img src="${esc(asset(im.src))}" alt="${esc(im.alt || '')}" loading="lazy" decoding="async"${k === 0 && im.w ? ` width="${im.w}" height="${im.h}"` : ''}>
         ${k === shown.length - 1 && rest > 0 ? `<span class="post__more">+${rest}</span>` : ''}
       </button>`).join('')}</div>`;
   }
@@ -377,7 +328,7 @@
     const long = (p.text || '').length > 160 || (p.text || '').split('\n').length > 4;
     return `<article class="post">
       <header class="post__head">
-        <img src="assets/logo.png" alt="" width="40" height="40" loading="lazy">
+        <img src="${ROOT}assets/logo.png" alt="" width="40" height="40" loading="lazy">
         <div><strong>ดราก้อนยิม เทควันโด ภูเก็ต</strong><small>${esc(fmtFbTime(p.time))}</small></div>
         <a class="post__fb" href="${esc(p.url)}" target="_blank" rel="noopener" aria-label="Facebook">${ICON_FB}</a>
       </header>
@@ -402,13 +353,13 @@
     }));
     $$('.post__ph', feedEl).forEach((b) => b.addEventListener('click', () => {
       const p = feedPosts[Number(b.dataset.post)];
-      openGallery(p.images.map((im) => im.src), Number(b.dataset.idx), p.url);
+      openGallery(p.images.map((im) => asset(im.src)), Number(b.dataset.idx), p.url);
     }));
     const vIO = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { loadVideo(e.target); vIO.unobserve(e.target); } }), { rootMargin: '400px' });
     $$('.post__video', feedEl).forEach((v) => { vIO.observe(v); v.querySelector('button')?.addEventListener('click', () => loadVideo(v)); });
   }
   if (feedEl) {
-    fetch('feed.json', { cache: 'no-cache' })
+    fetch(`${ROOT}feed.json`, { cache: 'no-cache' })
       .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then((data) => {
         feedPosts = Array.isArray(data.posts) ? data.posts : [];
@@ -449,20 +400,10 @@
     const tl = $('#coachTimeline'), list = $('#athleteList'), staff = $('#staffCards');
     if (!tl || !list || !D.team) return;
     const jl = $('#judgeList');
-    if (jl && D.team.judges) jl.innerHTML = D.team.judges.map((j) => `<li class="judge">
-      <picture class="judge__photo"><img src="${esc(j.img)}" alt="${esc(j.name.en)}" width="300" height="300" loading="lazy" decoding="async"></picture>
-      <h4 class="judge__name">${esc(L(j.name))}</h4><p class="judge__role">${esc(L(j.role))}</p><p class="judge__note">${esc(L(j.note))}</p></li>`).join('');
-    if (staff && D.team.staff) staff.innerHTML = D.team.staff.map((s) => `<article class="mentor" data-tag="${esc(s.tag || '')}">
-      <picture class="mentor__photo"><img src="${esc(s.img)}" alt="${esc(s.name.en)}" width="300" height="300" loading="lazy" decoding="async"></picture>
-      <div class="mentor__body"><p class="mentor__role">${esc(L(s.role))}</p><h4 class="mentor__name">${esc(L(s.name))}</h4>
-        <ul class="mentor__items">${s.items.map((r) => `<li>${esc(L(r))}</li>`).join('')}</ul></div></article>`).join('');
-    tl.innerHTML = D.team.coach.timeline.map((r) => `<li class="timeline__item${r.now ? ' is-now' : ''}">
-      <span class="timeline__year">${esc(r.y)}${r.now ? `<small>${esc(t('team.now'))}</small>` : ''}</span>
-      <span class="timeline__text">${esc(L(r))}</span></li>`).join('');
-    list.innerHTML = D.team.athletes.map((a) => `<li class="athlete${a.gold ? ' athlete--gold' : ''}">
-      <picture class="athlete__photo"><img src="${esc(a.img)}" alt="${esc(a.name.en)}" width="300" height="300" loading="lazy" decoding="async"></picture>
-      <div class="athlete__body"><h4 class="athlete__name">${esc(L(a.name))}</h4>
-        <ul class="athlete__items">${LL(a.items).map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div></li>`).join('');
+    if (jl && D.team.judges) jl.innerHTML = R.judges();
+    if (staff && D.team.staff) staff.innerHTML = R.staff();
+    tl.innerHTML = R.timeline();
+    list.innerHTML = R.athletes();
     if (list.dataset.revealed) $$('.athlete', list).forEach((el) => el.classList.add('is-revealed'));
   }
 
@@ -470,15 +411,14 @@
   function renderTrialOptions() {
     const ph = $('#trialPhones');
     if (!ph) return;
-    ph.innerHTML = D.branches.flatMap((b) => b.phones.filter((p, i) => i > 0 || b.main)).filter((p, i, a) => a.findIndex((x) => x.number === p.number) === i)
-      .map((p) => `<a href="${telHref(p.number)}"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.6 3.6a1 1 0 0 1-.25 1l-2.25 2.2z"/></svg>${fmtPhone(p.number)} <small>${L(p.label)}</small></a>`).join('');
+    ph.innerHTML = R.trialPhones();
   }
 
   /* ---------- LINE·WhatsApp·Messenger 링크와 QR (content/contact.json, HTML 값은 로드 전 기본값) ---------- */
   function renderContact() {
     const c = D.contact;
     $$('[data-contact]').forEach((a) => { const v = c[a.dataset.contact]; if (v && v.url) a.href = v.url; });
-    $$('[data-contact-qr]').forEach((img) => { const v = c[img.dataset.contactQr]; if (v && v.qr) img.src = v.qr; });
+    $$('[data-contact-qr]').forEach((img) => { const v = c[img.dataset.contactQr]; if (v && v.qr) img.src = asset(v.qr); });
   }
   renderContact();
 
@@ -516,7 +456,7 @@
   /* ---------- 푸터 ---------- */
   function renderFooterBranches() {
     const ul = $('#footerBranches'); if (!ul) return;
-    ul.innerHTML = D.branches.map((b) => `<li><a href="${mapsOpenUrl(b)}" target="_blank" rel="noopener">${L(b.name)}</a></li>`).join('');
+    ul.innerHTML = R.footerBranches();
   }
   $('#year').textContent = String(new Date().getFullYear());
 
@@ -536,6 +476,5 @@
 
   /* ---------- 초기화 ---------- */
   applyLang();
-  syncLangUrl(); // 저장된 언어로 열렸을 때도 주소에 반영
   initOverview();
 })();

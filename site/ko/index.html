@@ -1,0 +1,830 @@
+<!doctype html>
+<!-- 생성 파일 — 직접 고치지 않는다. 원본: site/index.html · site/data.js · site/content/*.json → node scripts/build-pages.mjs -->
+<html lang="ko" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>드래곤짐 태권도 푸켓 | Dragon Gym Taekwondo Phuket — 수안루앙 · 라임라이트 · 탈랑</title>
+  <meta name="description" content="푸켓에서 10년 넘게 운영해 온 태권도장. 한국인 수석 코치 유영택 사범이 지도하며 키즈 스포츠(2–5세)·기본반·아크로바틱·선수반을 수안루앙 본관과 라임라이트·탈랑 지점에서 운영합니다. 첫 체험 수업 무료, LINE·WhatsApp 으로 예약.">
+  <link rel="canonical" href="https://dragongymphuket.com/ko/">
+  <meta name="theme-color" content="#0b0b0c">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Dragon Gym Taekwondo Phuket">
+  <meta property="og:title" content="드래곤짐 태권도 푸켓 — Dragon Gym Taekwondo Phuket">
+  <meta property="og:description" content="2세 유아부터 국가대표 선수까지. 푸켓 3개 도장(수안루앙 본관·라임라이트·탈랑)에서 배우는 태권도. 첫 체험 수업 무료.">
+  <meta property="og:url" content="https://dragongymphuket.com/ko/">
+  <meta property="og:image" content="https://dragongymphuket.com/assets/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <!-- 언어별 주소(hreflang)와 og:locale — scripts/build-pages.mjs 가 채운다 -->
+  <!--ssr:alternates-->
+  <link rel="alternate" hreflang="th" href="https://dragongymphuket.com/">
+  <link rel="alternate" hreflang="en" href="https://dragongymphuket.com/en/">
+  <link rel="alternate" hreflang="ko" href="https://dragongymphuket.com/ko/">
+  <link rel="alternate" hreflang="x-default" href="https://dragongymphuket.com/">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:locale:alternate" content="th_TH">
+  <meta property="og:locale:alternate" content="en_US">
+  <!--/ssr:alternates-->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="드래곤짐 태권도 푸켓 — Dragon Gym Taekwondo Phuket">
+  <meta name="twitter:description" content="2세 유아부터 국가대표 선수까지. 푸켓 3개 도장(수안루앙 본관·라임라이트·탈랑)에서 배우는 태권도. 첫 체험 수업 무료.">
+  <meta name="twitter:image" content="https://dragongymphuket.com/assets/og-cover.jpg">
+
+  <link rel="icon" href="../assets/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/icon-192.png">
+  <link rel="manifest" href="../site.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Kanit:wght@600;700&family=Noto+Sans+Thai:wght@400;500;600&family=Source+Sans+3:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&family=Black+Han+Sans&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="../styles.css?v=26">
+
+  <!-- 구조화 데이터: 조직 + 지점 3곳 + FAQ — scripts/build-pages.mjs 가 content/*.json 에서 만든다 (손으로 고치지 않는다) -->
+  <!--ssr:jsonld-->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SportsOrganization",
+      "@id": "https://dragongymphuket.com/#org",
+      "name": "Dragon Gym Taekwondo Phuket",
+      "alternateName": [
+        "ดราก้อนยิม เทควันโด ภูเก็ต",
+        "드래곤짐 태권도 푸켓",
+        "Dragon Taekwondo Phuket"
+      ],
+      "url": "https://dragongymphuket.com/",
+      "logo": "https://dragongymphuket.com/assets/logo.png",
+      "image": "https://dragongymphuket.com/assets/og-cover.jpg",
+      "sport": "Taekwondo",
+      "telephone": "+66869515115",
+      "sameAs": [
+        "https://www.facebook.com/dragongymtaekwondo",
+        "https://www.instagram.com/dragon_gym_taekwondo/"
+      ],
+      "location": [
+        {
+          "@id": "https://dragongymphuket.com/#suanluang"
+        },
+        {
+          "@id": "https://dragongymphuket.com/#limelight"
+        },
+        {
+          "@id": "https://dragongymphuket.com/#thalang"
+        }
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://dragongymphuket.com/#website",
+      "url": "https://dragongymphuket.com/",
+      "name": "Dragon Gym Taekwondo Phuket",
+      "inLanguage": [
+        "th",
+        "en",
+        "ko"
+      ],
+      "publisher": {
+        "@id": "https://dragongymphuket.com/#org"
+      }
+    },
+    {
+      "@type": "SportsActivityLocation",
+      "@id": "https://dragongymphuket.com/#suanluang",
+      "name": "Dragon Gym Taekwondo — 수안루앙 (본관)",
+      "url": "https://dragongymphuket.com/ko/#branches",
+      "image": "https://dragongymphuket.com/assets/schedule-suanluang.webp",
+      "parentOrganization": {
+        "@id": "https://dragongymphuket.com/#org"
+      },
+      "telephone": "+66869515115",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "4/1 Virat Hongyok Rd (Suan Luang), Talat Nuea",
+        "addressLocality": "Mueang Phuket",
+        "addressRegion": "Phuket",
+        "postalCode": "83000",
+        "addressCountry": "TH"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 7.881482,
+        "longitude": 98.3751723
+      },
+      "hasMap": "https://www.google.com/maps/search/?api=1&query=7.881482,98.3751723&query_place_id=ChIJRR0aUOcxUDARZ1M5sZDEtws",
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Tuesday",
+            "Wednesday",
+            "Friday"
+          ],
+          "opens": "16:20",
+          "closes": "20:30"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Thursday",
+          "opens": "15:00",
+          "closes": "20:30"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Saturday",
+          "opens": "09:00",
+          "closes": "18:30"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Sunday",
+          "opens": "10:00",
+          "closes": "18:30"
+        }
+      ]
+    },
+    {
+      "@type": "SportsActivityLocation",
+      "@id": "https://dragongymphuket.com/#limelight",
+      "name": "Dragon Gym Taekwondo — 라임라이트",
+      "url": "https://dragongymphuket.com/ko/#branches",
+      "image": "https://dragongymphuket.com/assets/schedule-red.webp",
+      "parentOrganization": {
+        "@id": "https://dragongymphuket.com/#org"
+      },
+      "telephone": "+66869515115",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Limelight Phuket, 2/23 Dibuk Rd, Talat Yai",
+        "addressLocality": "Mueang Phuket",
+        "addressRegion": "Phuket",
+        "postalCode": "83000",
+        "addressCountry": "TH"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 7.8862402,
+        "longitude": 98.3919712
+      },
+      "hasMap": "https://www.google.com/maps?q=Limelight+Phuket,+2/23+Dibuk+Rd,+Tambon+Talat+Yai,+Mueang+Phuket+District,+Phuket+83000&ftid=0x305031f75a6dec53:0x2fee43914d396841",
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Tuesday",
+            "Wednesday",
+            "Thursday"
+          ],
+          "opens": "16:20",
+          "closes": "20:30"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Friday",
+          "opens": "15:15",
+          "closes": "20:30"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Saturday",
+            "Sunday"
+          ],
+          "opens": "10:00",
+          "closes": "17:00"
+        }
+      ]
+    },
+    {
+      "@type": "SportsActivityLocation",
+      "@id": "https://dragongymphuket.com/#thalang",
+      "name": "Dragon Gym Taekwondo — 탈랑",
+      "url": "https://dragongymphuket.com/ko/#branches",
+      "image": "https://dragongymphuket.com/assets/schedule-yellow.webp",
+      "parentOrganization": {
+        "@id": "https://dragongymphuket.com/#org"
+      },
+      "telephone": "+66869515115",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Srisoonthorn Rd (X9J3+JQ2), Si Sunthon, Thalang",
+        "addressLocality": "Phuket",
+        "addressRegion": "Phuket",
+        "postalCode": "83110",
+        "addressCountry": "TH"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 7.9815713,
+        "longitude": 98.3543901
+      },
+      "hasMap": "https://www.google.com/maps/search/?api=1&query=7.9815713,98.3543901&query_place_id=ChIJv7B6QgA3UDARr1on4FwEXXw",
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
+          "opens": "16:20",
+          "closes": "20:30"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Saturday",
+          "opens": "09:00",
+          "closes": "17:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Sunday",
+          "opens": "10:00",
+          "closes": "17:00"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://dragongymphuket.com/ko/#faq",
+      "inLanguage": "ko",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "몇 살부터 시작할 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "키즈 스포츠는 2–3세부터, 기본 태권도반은 5세 전후부터 시작합니다. 나이 상한은 없습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "경험이 있어야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 기본반은 처음부터 가르치며 승급 심사가 정기적으로 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "수강료는 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "월 단위이며 등록한 지점에서 횟수 제한 없이 수업을 들을 수 있습니다. 현재 요금은 LINE 이나 전화로 문의해 주세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "체험 수업은 정말 무료인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 첫 체험은 무료입니다. 아이 이름·나이·희망 지점만 미리 알려 주세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "도복을 바로 사야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 체험은 운동복으로 가능하며, 등록 후 도장에서 도복을 구입하면 됩니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <!--/ssr:jsonld-->
+
+  <!-- 옛 공유 링크(?lang=en)와 저장된 언어 선택을 언어별 주소(/en/, /ko/)로 보낸다. 본문이 그려지기 전에 옮긴다 -->
+  <script>
+  (function () {
+    var h = document.documentElement, page = h.lang, root = h.getAttribute('data-root') || '';
+    var want = (location.search.match(/[?&]lang=(th|en|ko)(?:&|$)/) || [])[1];
+    if (!want && page === 'th') { try { want = localStorage.getItem('dgt-lang'); } catch (e) { /* 저장소 차단 환경 */ }
+    }
+    if (want && want !== page && /^(th|en|ko)$/.test(want)) location.replace((want === 'th' ? (root || './') : root + want + '/') + location.hash);
+  })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#about">Skip to content</a>
+  <div id="fb-root"></div>
+  <div class="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"></span></div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <!-- ================= NAV ================= -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a class="nav__brand" href="#top" aria-label="Dragon Gym Taekwondo Phuket — home">
+        <img src="../assets/logo.png" alt="" width="44" height="44">
+        <span class="nav__brand-text"><strong>DRAGON GYM</strong><small>TAEKWONDO PHUKET</small></span>
+      </a>
+      <nav class="nav__links" id="navLinks" aria-label="Primary">
+        <a href="#about" data-i18n="nav.about">도장 소개</a>
+        <a href="#team" data-i18n="nav.team">코치진 &amp; 선수</a>
+        <a href="#programs" data-i18n="nav.programs">프로그램</a>
+        <a href="#branches" data-i18n="nav.branches">지점 &amp; 지도</a>
+        <a href="#schedule" data-i18n="nav.schedule">시간표</a>
+        <a href="#facebook" data-i18n="nav.facebook">페이스북</a>
+        <a href="#trial" data-i18n="nav.trial">무료 체험</a>
+      </nav>
+      <div class="nav__actions">
+        <div class="lang" role="group" aria-label="Language">
+          <a href="../" data-set-lang="th" lang="th" hreflang="th">ไทย</a>
+          <a href="../en/" data-set-lang="en" lang="en" hreflang="en">EN</a>
+          <a href="../ko/" data-set-lang="ko" aria-current="true" lang="ko" hreflang="ko">한국어</a>
+        </div>
+        <a class="btn btn--gold btn--sm" href="#trial" data-magnetic data-i18n="nav.cta">체험 신청</a>
+        <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="hero">
+      <canvas class="hero__canvas" id="heroCanvas" aria-hidden="true"></canvas>
+      <div class="hero__strokes" aria-hidden="true">
+        <span class="stroke stroke--1"></span>
+        <span class="stroke stroke--2"></span>
+        <span class="stroke stroke--3"></span>
+      </div>
+      <img class="hero__dragon" src="../assets/logo.png" alt="" aria-hidden="true" data-parallax="0.06">
+      <div class="hero__inner">
+        <p class="hero__kicker" data-i18n="hero.kicker">푸켓 태권도장 · 10년 이상의 역사</p>
+        <h1 class="hero__title" id="heroTitle">
+          <span class="hero__line" data-i18n="hero.title1">드래곤짐</span>
+          <span class="hero__line hero__line--gold" data-i18n="hero.title2">태권도</span>
+          <span class="hero__line hero__line--outline" data-i18n="hero.title3">푸켓</span>
+        </h1>
+        <p class="hero__thai" lang="th">ดราก้อนยิม เทควันโด ภูเก็ต</p>
+        <p class="hero__lead" data-i18n="hero.lead">오늘 훈련하면 내일은 더 강해집니다. 2세 유아부터 국가대표 선수까지, 수안루앙 본관과 라임라이트·탈랑 지점에서 함께 성장합니다.</p>
+        <div class="hero__cta">
+          <a class="btn btn--gold" href="#trial" data-magnetic data-i18n="hero.cta1">무료 체험 신청</a>
+          <a class="btn btn--ghost" href="#schedule" data-magnetic data-i18n="hero.cta2">시간표 보기</a>
+        </div>
+        <ul class="stats" aria-label="Key facts">
+          <li><strong data-count="10" data-suffix="+">10+</strong><span data-i18n="stat.years">년 지도 경력</span></li>
+          <li><strong data-count="3">3</strong><span data-i18n="stat.branches">푸켓 내 지점</span></li>
+          <li><strong data-count="2">2</strong><span data-i18n="stat.seagames">SEA Games 금메달 (졸업생)</span></li>
+          <li><strong data-count="2" data-suffix="y">2y</strong><span data-i18n="stat.age">시작 가능 연령</span></li>
+        </ul>
+      </div>
+      <a class="hero__scroll" href="#about" aria-label="Scroll down"><span data-i18n="hero.scroll">스크롤</span><i></i></a>
+    </section>
+
+    <!-- ================= MARQUEE ================= -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Respect</span><span>Discipline</span><span>Never give up</span><span>Teamwork</span><span>Train today</span><span>Be strong tomorrow</span><span>เคารพ</span><span>มีวินัย</span><span>ไม่ยอมแพ้</span><span>สู้ไปด้วยกัน</span>
+        <span>Respect</span><span>Discipline</span><span>Never give up</span><span>Teamwork</span><span>Train today</span><span>Be strong tomorrow</span><span>เคารพ</span><span>มีวินัย</span><span>ไม่ยอมแพ้</span><span>สู้ไปด้วยกัน</span>
+      </div>
+    </div>
+
+    <!-- ================= ABOUT ================= -->
+    <section class="section about" id="about">
+      <div class="container about__grid">
+        <div class="about__text" data-reveal>
+          <p class="kicker" data-i18n="about.kicker">도장 소개</p>
+          <h2 class="h2" data-i18n="about.title">가르치는 것을 넘어, 챔피언을 키웁니다</h2>
+          <p data-i18n="about.p1">Dragon Gym Taekwondo Phuket 은 한국인 수석 코치 유용택 사범과 전문 지도자 팀이 10년 넘게 푸켓에서 운영해 온 태권도장입니다. 태국 교육부 인가를 받은 사립 교육기관입니다.</p>
+          <p data-i18n="about.p2">졸업생 중에는 SEA Games 금메달 2회(2021, 2023)의 타나끄릿 "함만" 욧락을 비롯해 세계·아시아 유소년 대회 메달리스트와 태국 국가대표가 여럿 있습니다. 하지만 가장 자랑스러운 것은 자신감·규율·존중을 배우며 자라는 모든 아이들입니다.</p>
+          <p data-i18n="about.p3">본관은 푸켓 타운 중심의 수안루앙에 있고, 올드타운 라임라이트와 섬 북쪽 탈랑에 지점이 있어 푸켓 어디서든 가까운 곳에서 훈련할 수 있습니다.</p>
+        </div>
+        <div class="about__side">
+        <figure class="champion" data-reveal>
+          <div class="champion__media">
+            <img src="../assets/champion-thanakrit.jpg" alt="Thanakrit Yodrak biting his SEA Games 2022 men's −58 kg gold medal" width="1020" height="765" loading="lazy" decoding="async">
+            <span class="champion__badge"><b>GOLD</b><small>SEA Games 2021 · 2023</small></span>
+          </div>
+          <figcaption class="champion__cap">
+            <p class="champion__label" data-i18n="champ.label">챔피언 졸업생</p>
+            <h3 class="champion__name" data-i18n="champ.name">타나끄릿 "함만" 욧락</h3>
+            <p class="champion__desc" data-i18n="champ.desc">SEA Games 금메달 2회 (2021, 2023) · 태국 국가대표</p>
+          </figcaption>
+        </figure>
+        <ul class="values" data-reveal-group>
+          <li class="value">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3z"/></svg>
+            <h3 data-i18n="value.respect">존중</h3><p data-i18n="value.respect.d">코치와 동료, 그리고 자신에게.</p>
+          </li>
+          <li class="value">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V7a2 2 0 1 1 4 0v4m0-5a2 2 0 1 1 4 0v5m0-4a2 2 0 1 1 4 0v7a7 7 0 0 1-14 0v-2a2 2 0 1 1 4 0"/></svg>
+            <h3 data-i18n="value.discipline">규율</h3><p data-i18n="value.discipline.d">꾸준히 나와서 집중하고 반복합니다.</p>
+          </li>
+          <li class="value">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8m-4-4v4M6 3h12v5a6 6 0 0 1-12 0V3zM6 5H3v2a3 3 0 0 0 3 3m12-5h3v2a3 3 0 0 1-3 3"/></svg>
+            <h3 data-i18n="value.never">불굴</h3><p data-i18n="value.never.d">넘어져도 다시 일어납니다.</p>
+          </li>
+          <li class="value">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 11a4 4 0 1 0-8 0 4 4 0 0 0 8 0zm-9 10a5 5 0 0 1 10 0M4 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm16 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg>
+            <h3 data-i18n="value.team">팀워크</h3><p data-i18n="value.team.d">팀과 함께 성장합니다.</p>
+          </li>
+        </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TEAM (코치진·대표선수) ================= -->
+    <section class="section team" id="team">
+      <div class="container">
+        <div class="section__head" data-reveal>
+          <p class="kicker" data-i18n="team.kicker">코치진 &amp; 대표선수</p>
+          <h2 class="h2" data-i18n="team.title">대한민국 출신 코치진이 직접 지도합니다</h2>
+          <p class="lead" data-i18n="team.lead">드래곤 태권도의 훈련 프로그램은 대한민국 출신 코치진이 직접 지도하며, 지금까지 여러 명의 태국 국가대표 선수를 배출했습니다.</p>
+        </div>
+        <div class="team__grid">
+          <article class="coach" data-reveal>
+            <figure class="coach__photo">
+              <picture>
+                <source srcset="../assets/team/coach-yoo.webp?v=4" type="image/webp">
+                <img src="../assets/team/coach-yoo.jpg?v=4" alt="Coach Yong Taek Yoo at the Paris 2024 Paralympic Games, holding a bronze medal" width="780" height="1025" loading="lazy" decoding="async">
+              </picture>
+              <span class="coach__badge" aria-hidden="true"><b>7</b><small>DAN</small></span>
+            </figure>
+            <div class="coach__body">
+              <p class="coach__role" data-i18n="team.coachRole">수석 코치</p>
+              <h3 class="coach__name" data-i18n="team.coachName">유영택 코치</h3>
+              <ol class="timeline" id="coachTimeline"><!--ssr:timeline--><li class="timeline__item">
+      <span class="timeline__year">2005</span>
+      <span class="timeline__text">중국 저장성 태권도 대표팀 코치</span></li><li class="timeline__item">
+      <span class="timeline__year">2006</span>
+      <span class="timeline__text">한양대학교 태권도팀 코치 · 국기원 태권도 3단 사범 자격 취득</span></li><li class="timeline__item">
+      <span class="timeline__year">2008–2010</span>
+      <span class="timeline__text">풍생고등학교 태권도팀 코치</span></li><li class="timeline__item is-now">
+      <span class="timeline__year">2011–<small>현재</small></span>
+      <span class="timeline__text">푸켓 태권도팀 코치 (드래곤 태권도)</span></li><li class="timeline__item">
+      <span class="timeline__year">2019</span>
+      <span class="timeline__text">태국 태권도 국가대표팀 코치</span></li><li class="timeline__item">
+      <span class="timeline__year">2021</span>
+      <span class="timeline__text">태권도 공인 7단 승단</span></li><li class="timeline__item is-now">
+      <span class="timeline__year">2023–<small>현재</small></span>
+      <span class="timeline__text">태국 장애인 태권도 국가대표팀 총감독</span></li><!--/ssr:timeline--></ol>
+            </div>
+          </article>
+          <div class="athletes" data-reveal>
+            <!-- 코치진: 유영택·타나크릿 코치 (최영석 총감독은 승단 심사위원진) -->
+            <h3 class="h3 athletes__title" data-i18n="team.staffTitle">코치진</h3>
+            <div class="staff" id="staffCards"><!--ssr:staff--><article class="mentor" data-tag="7th DAN">
+      <picture class="mentor__photo"><img src="../assets/team/yoo.webp" alt="Coach Yong Taek Yoo" width="300" height="300" loading="lazy" decoding="async"></picture>
+      <div class="mentor__body"><p class="mentor__role">수석 코치 · 2011년부터 드래곤짐</p><h4 class="mentor__name">유영택 코치</h4>
+        <ul class="mentor__items"><li>태권도 공인 7단 (2021)</li><li>태국 태권도 국가대표팀 코치 (2019)</li><li>태국 장애인 태권도 국가대표팀 총감독 (2023~)</li></ul></div></article><article class="mentor" data-tag="SEA GAMES GOLD ×2">
+      <picture class="mentor__photo"><img src="../assets/team/thanakrit.webp" alt="Coach Thanakrit Yodrak" width="300" height="300" loading="lazy" decoding="async"></picture>
+      <div class="mentor__body"><p class="mentor__role">코치 · 드래곤짐 출신 태국 국가대표</p><h4 class="mentor__name">타나크릿 요드락 코치</h4>
+        <ul class="mentor__items"><li>SEA Games 금메달 2회 (2021, 2023)</li><li>아시안 주니어 태권도 선수권대회 2017 동메달</li><li>드래곤짐에서 성장해 지금은 후배들을 지도</li></ul></div></article><!--/ssr:staff--></div>
+            <h3 class="h3 athletes__title" data-i18n="team.athletesTitle">드래곤짐 출신 태국 국가대표 선수들</h3>
+            <ul class="athletes__list" id="athleteList"><!--ssr:athletes--><li class="athlete athlete--gold">
+      <picture class="athlete__photo"><img src="../assets/uploads/athletes-20261029113941-llma.webp" alt="Thanakrit Yodrak" width="300" height="300" loading="lazy" decoding="async"></picture>
+      <div class="athlete__body"><h4 class="athlete__name">타나크릿 요드락</h4>
+        <ul class="athlete__items"><li>아시안 주니어 태권도 선수권대회 2017 동메달</li><li>2017 금메달</li><li>2021, 2023 SEA 게임 금메달</li></ul></div></li><li class="athlete">
+      <picture class="athlete__photo"><img src="../assets/uploads/athletes-20261029113527-7sdf.webp" alt="Weerapat Krairiksh" width="300" height="300" loading="lazy" decoding="async"></picture>
+      <div class="athlete__body"><h4 class="athlete__name">위라팟 크라이릭쉬</h4>
+        <ul class="athlete__items"><li>2018 유스 올림픽 게임</li><li>2018 제주 코리아 오픈 국제대회</li></ul></div></li><li class="athlete">
+      <picture class="athlete__photo"><img src="../assets/uploads/athletes-20261029114010-9j6b.webp" alt="Chayarin Hokcharasri" width="300" height="300" loading="lazy" decoding="async"></picture>
+      <div class="athlete__body"><h4 class="athlete__name">치야린 혹차라시</h4>
+        <ul class="athlete__items"><li>2018 제주 코리아 오픈 국제대회</li><li>2018 벨기에 오픈</li></ul></div></li><li class="athlete">
+      <picture class="athlete__photo"><img src="../assets/team/saito.webp" alt="Shin Saito" width="300" height="300" loading="lazy" decoding="async"></picture>
+      <div class="athlete__body"><h4 class="athlete__name">신 사이토</h4>
+        <ul class="athlete__items"><li>일본 국가대표팀</li><li>아시안 주니어 태권도 선수권대회 2017</li></ul></div></li><li class="athlete">
+      <picture class="athlete__photo"><img src="../assets/uploads/athletes-20261029114035-suno.webp" alt="Nutnicha Saimuang" width="300" height="300" loading="lazy" decoding="async"></picture>
+      <div class="athlete__body"><h4 class="athlete__name">누트니차 사이무엥</h4>
+        <ul class="athlete__items"><li>2022 소피아 세계 태권도 선수권대회</li></ul></div></li><!--/ssr:athletes--></ul>
+          </div>
+        </div>
+        <!-- 승단 심사위원진 (도장 확인 2026-10-29) -->
+        <div class="judges" data-reveal>
+          <div class="judges__head">
+            <span class="judges__seal" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3zm-1.2 13.6-3.4-3.4 1.4-1.4 2 2 4.6-4.6 1.4 1.4-6 6z"/></svg></span>
+            <div>
+              <h3 class="h3 judges__title" data-i18n="team.judgesTitle">승단 심사위원진</h3>
+              <p class="judges__lead" data-i18n="team.judgesLead">드래곤짐의 승단 심사는 태국 국가대표팀 지도자들이 직접 맡습니다.</p>
+            </div>
+          </div>
+          <ul class="judges__list" id="judgeList"><!--ssr:judges--><li class="judge">
+      <picture class="judge__photo"><img src="../assets/uploads/judges-20261029090155-pouz.webp" alt="Chatchai Choi (Choi Young-seok)" width="300" height="300" loading="lazy" decoding="async"></picture>
+      <h4 class="judge__name">최영석 총감독</h4><p class="judge__role">태국 태권도 국가대표팀 총감독</p><p class="judge__note">2002년부터 국가대표팀 총감독</p></li><li class="judge">
+      <picture class="judge__photo"><img src="../assets/team/park.webp" alt="Park Hee-gang" width="300" height="300" loading="lazy" decoding="async"></picture>
+      <h4 class="judge__name">박희강 코치</h4><p class="judge__role">태국 태권도 국가대표팀 코치</p><p class="judge__note">1998 방콕 아시안게임 금메달</p></li><li class="judge">
+      <picture class="judge__photo"><img src="../assets/team/yoo.webp" alt="Yong Taek Yoo" width="300" height="300" loading="lazy" decoding="async"></picture>
+      <h4 class="judge__name">유영택 코치</h4><p class="judge__role">드래곤짐 수석 코치 · 공인 7단</p><p class="judge__note">태국 국가대표팀 코치 역임 (2019)</p></li><!--/ssr:judges--></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROGRAMS ================= -->
+    <section class="section programs" id="programs">
+      <div class="container">
+        <div class="section__head" data-reveal>
+          <p class="kicker" data-i18n="programs.kicker">프로그램</p>
+          <h2 class="h2" data-i18n="programs.title">첫 발차기에서 국가대표까지</h2>
+          <p class="lead" data-i18n="programs.lead">아이의 나이와 목표에 맞는 반을 고르세요. 월 수강료로 해당 지점의 수업을 횟수 제한 없이 들을 수 있습니다.</p>
+        </div>
+        <div class="cards" data-reveal-group>
+          <article class="card card--kids" data-tilt>
+            <span class="card__tag">2–5 y</span>
+            <h3 data-i18n="prog.kids.t">키즈 스포츠 (2–5세)</h3>
+            <p data-i18n="prog.kids.d">놀이를 통해 움직임·균형·듣기 능력을 키우는 30–60분 수업. 보호자 참관 가능.</p>
+            <a href="#trial" class="card__link" data-program="kids" data-i18n="prog.trial">이 수업 체험하기</a>
+          </article>
+          <article class="card card--basic" data-tilt>
+            <span class="card__tag">5 y +</span>
+            <h3 data-i18n="prog.basic.t">기본반 (5세 이상)</h3>
+            <p data-i18n="prog.basic.d">서기·발차기·지르기·품새와 정기 승급 심사. 처음부터 규율과 자신감을 쌓습니다.</p>
+            <a href="#trial" class="card__link" data-program="basic" data-i18n="prog.trial">이 수업 체험하기</a>
+          </article>
+          <article class="card card--acro" data-tilt>
+            <span class="card__tag">Lv 1–4</span>
+            <h3 data-i18n="prog.acro.t">아크로바틱 &amp; 시범 발차기</h3>
+            <p data-i18n="prog.acro.d">공중회전·트릭·시범 발차기를 4단계로 배웁니다. 근력과 신체 조절력, 용기를 기릅니다.</p>
+            <a href="#trial" class="card__link" data-program="acro" data-i18n="prog.trial">이 수업 체험하기</a>
+          </article>
+          <article class="card card--athlete" data-tilt>
+            <span class="card__tag">Team</span>
+            <h3 data-i18n="prog.athlete.t">선수반</h3>
+            <p data-i18n="prog.athlete.d">겨루기·기술·체력 중심의 고강도 대회 훈련. 국가대표로 가는 길입니다.</p>
+            <a href="#trial" class="card__link" data-program="athlete" data-i18n="prog.trial">이 수업 체험하기</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= BRANCHES + MAP ================= -->
+    <section class="section branches" id="branches">
+      <div class="container">
+        <div class="section__head" data-reveal>
+          <p class="kicker" data-i18n="branches.kicker">지점 &amp; 지도</p>
+          <h2 class="h2" data-i18n="branches.title">푸켓 전역 3개 도장</h2>
+          <p class="lead" data-i18n="branches.lead">지점 카드나 지도 핀을 누르면 주소·운영시간·길찾기가 나옵니다. 수안루앙이 본관입니다.</p>
+        </div>
+        <div class="branches__layout">
+          <div class="branch-list" id="branchList" role="tablist" aria-label="Branches"><!--ssr:branches--><div class="branch is-active" role="tab" tabindex="0" aria-selected="true" data-branch="suanluang" id="branch-suanluang">
+        <div class="branch__head"><span class="branch__name">수안루앙 (본관)</span><span class="branch__badge">본관</span></div>
+        <p class="branch__addr">4/1 Virat Hongyok Rd (Suan Luang), Talat Nuea, Mueang Phuket 83000</p>
+        <div class="branch__meta">
+          
+          <span class="branch__rating">★ 4.8 <small>(16 리뷰)</small></span>
+        </div>
+        <div class="branch__actions">
+          <a href="tel:+66869515115">전화 086 951 5115</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=7.881482,98.3751723&amp;destination_place_id=ChIJRR0aUOcxUDARZ1M5sZDEtws" target="_blank" rel="noopener">길찾기</a>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=7.881482,98.3751723&amp;query_place_id=ChIJRR0aUOcxUDARZ1M5sZDEtws" target="_blank" rel="noopener">구글맵에서 열기</a>
+        </div>
+      </div><div class="branch" role="tab" tabindex="0" aria-selected="false" data-branch="limelight" id="branch-limelight">
+        <div class="branch__head"><span class="branch__name">라임라이트</span></div>
+        <p class="branch__addr">Limelight Phuket, 2/23 Dibuk Rd, Talat Yai, Mueang Phuket 83000</p>
+        <div class="branch__meta">
+          
+          
+        </div>
+        <div class="branch__actions">
+          <a href="tel:+66869515115">전화 086 951 5115</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=7.8862402,98.3919712" target="_blank" rel="noopener">길찾기</a>
+          <a href="https://www.google.com/maps?q=Limelight+Phuket,+2/23+Dibuk+Rd,+Tambon+Talat+Yai,+Mueang+Phuket+District,+Phuket+83000&amp;ftid=0x305031f75a6dec53:0x2fee43914d396841" target="_blank" rel="noopener">구글맵에서 열기</a>
+        </div>
+      </div><div class="branch" role="tab" tabindex="0" aria-selected="false" data-branch="thalang" id="branch-thalang">
+        <div class="branch__head"><span class="branch__name">탈랑</span></div>
+        <p class="branch__addr">Srisoonthorn Rd (X9J3+JQ2), Si Sunthon, Thalang, Phuket 83110</p>
+        <div class="branch__meta">
+          
+          <span class="branch__rating">★ 5.0 <small>(5 리뷰)</small></span>
+        </div>
+        <div class="branch__actions">
+          <a href="tel:+66869515115">전화 086 951 5115</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=7.9815713,98.3543901&amp;destination_place_id=ChIJv7B6QgA3UDARr1on4FwEXXw" target="_blank" rel="noopener">길찾기</a>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=7.9815713,98.3543901&amp;query_place_id=ChIJv7B6QgA3UDARr1on4FwEXXw" target="_blank" rel="noopener">구글맵에서 열기</a>
+        </div>
+      </div><!--/ssr:branches--></div>
+          <div class="map-stack">
+            <div class="map-overview" id="overviewMap" aria-label="Map of all branches"></div>
+            <div class="map-detail">
+              <iframe id="branchMap" title="Google Map — selected branch" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SCHEDULE ================= -->
+    <section class="section schedule" id="schedule">
+      <div class="container">
+        <div class="section__head" data-reveal>
+          <p class="kicker" data-i18n="schedule.kicker">시간표</p>
+          <h2 class="h2" data-i18n="schedule.title">주간 시간표</h2>
+          <p class="lead" data-i18n="schedule.lead">지점과 요일을 고르세요. 태국 시간 기준으로 진행 중인 수업과 다음 수업이 표시됩니다.</p>
+        </div>
+        <div class="sched-wrap">
+        <div class="sched" data-reveal>
+          <div class="sched__branches" id="schedBranches" role="tablist" aria-label="Schedule by branch"></div>
+          <div class="sched__days" id="schedDays" role="tablist" aria-label="Day of week"></div>
+          <div class="sched__status" id="schedStatus" aria-live="polite"></div>
+          <ol class="sched__list" id="schedList"></ol>
+          <div class="sched__foot">
+            <ul class="legend" id="legend" aria-label="Class colours"></ul>
+          </div>
+          <p class="sched__note" data-i18n="schedule.note">승급 심사나 대회 기간에는 시간이 바뀔 수 있습니다. 첫 방문 전에 LINE 이나 페이스북으로 확인해 주세요.</p>
+        </div>
+        <!-- 선택 지점의 시간표 포스터를 항상 보여준다. 누르면 확대 -->
+        <figure class="sched-poster" data-reveal>
+          <button type="button" class="sched-poster__btn" id="posterBtn">
+            <picture>
+              <img id="schedPoster" src="../assets/schedule-suanluang.webp" alt="ตารางเรียน สาขาสวนหลวง" width="900" height="1272" loading="lazy">
+            </picture>
+          </button>
+          <figcaption data-i18n="sched.zoom">포스터를 누르면 크게 볼 수 있습니다</figcaption>
+        </figure>
+        </div>
+        <!-- 전 지점 주간 시간표를 글자로 — 위 탭 시간표는 스크립트가 그리므로, 스크립트를 돌리지 않는 검색엔진·AI 도 읽게 HTML 에 둔다 -->
+        <details class="sched-all">
+          <summary data-i18n="sched.all">전 지점 주간 시간표 (글자로 보기)</summary>
+          <div class="sched-all__body" id="schedAllBody"><!--ssr:timetable--><section class="sched-all__branch">
+        <h4>수안루앙 (본관) <small>푸켓 타운</small></h4>
+        <p class="sched-all__addr">4/1 Virat Hongyok Rd (Suan Luang), Talat Nuea, Mueang Phuket 83000 · <a href="tel:+66869515115">086 951 5115</a> · <a href="tel:+66993699565">099 369 9565</a></p>
+        <table>
+          <tbody><tr><th scope="row">월요일</th><td>이 날은 수업이 없습니다</td></tr><tr><th scope="row">화요일</th><td>16:20–17:20 기본반<br>17:30–18:30 기본반<br>18:30–20:30 선수반</td></tr><tr><th scope="row">수요일</th><td>16:20–17:20 기본반<br>17:30–18:30 기본반<br>18:30–20:30 선수반</td></tr><tr><th scope="row">목요일</th><td>15:00–16:00 키즈 스포츠 (3–5 y)<br>16:20–17:20 기본반<br>17:30–18:30 기본반<br>18:30–20:30 선수반</td></tr><tr><th scope="row">금요일</th><td>16:20–17:20 기본반<br>17:30–18:30 기본반<br>18:30–20:30 선수반</td></tr><tr><th scope="row">토요일</th><td>09:00–10:00 키즈 스포츠 (3–5 y)<br>10:00–11:00 아크로바틱 (Gymnastics + Demo kick)<br>11:15–12:15 기본반<br>14:00–15:00 기본반<br>15:30–17:30 선수반<br>16:30–18:30 선수반</td></tr><tr><th scope="row">일요일</th><td>10:00–11:00 기본반<br>11:15–12:15 기본반<br>14:00–15:00 기본반<br>15:30–17:30 선수반<br>16:30–18:30 선수반</td></tr></tbody>
+        </table>
+      </section><section class="sched-all__branch">
+        <h4>라임라이트 <small>푸켓 올드타운</small></h4>
+        <p class="sched-all__addr">Limelight Phuket, 2/23 Dibuk Rd, Talat Yai, Mueang Phuket 83000 · <a href="tel:+66869515115">086 951 5115</a> · <a href="tel:+66993652365">099 365 2365</a></p>
+        <table>
+          <tbody><tr><th scope="row">월요일</th><td>이 날은 수업이 없습니다</td></tr><tr><th scope="row">화요일</th><td>16:20–17:20 기본반<br>17:30–18:30 기본반<br>18:30–20:30 선수반</td></tr><tr><th scope="row">수요일</th><td>16:20–17:20 기본반<br>17:30–18:30 기본반<br>18:30–20:30 선수반</td></tr><tr><th scope="row">목요일</th><td>16:20–17:20 기본반<br>17:30–18:30 기본반<br>18:30–20:30 선수반</td></tr><tr><th scope="row">금요일</th><td>15:15–15:45 키즈 스포츠 (2–4 y)<br>16:20–17:20 기본반<br>17:30–18:30 기본반<br>18:30–20:30 선수반</td></tr><tr><th scope="row">토요일</th><td>10:00–10:30 아크로바틱<br>10:30–11:00 아크로바틱<br>11:15–12:15 기본반<br>14:00–15:00 기본반<br>15:00–17:00 선수반</td></tr><tr><th scope="row">일요일</th><td>10:00–10:30 키즈 스포츠 (2–4 y)<br>10:30–11:00 키즈 스포츠 (2–4 y)<br>11:15–12:15 기본반<br>14:00–15:00 기본반<br>15:00–17:00 선수반</td></tr></tbody>
+        </table>
+      </section><section class="sched-all__branch">
+        <h4>탈랑 <small>탈랑</small></h4>
+        <p class="sched-all__addr">Srisoonthorn Rd (X9J3+JQ2), Si Sunthon, Thalang, Phuket 83110 · <a href="tel:+66869515115">086 951 5115</a> · <a href="tel:+66880082331">088 008 2331</a></p>
+        <table>
+          <tbody><tr><th scope="row">월요일</th><td>이 날은 수업이 없습니다</td></tr><tr><th scope="row">화요일</th><td>16:20–17:20 아크로바틱 (Lv 1–2)<br>17:30–18:30 아크로바틱 (Lv 3–4)<br>18:30–20:30 선수반</td></tr><tr><th scope="row">수요일</th><td>16:20–17:20 기본반<br>17:30–18:30 기본반<br>18:30–20:30 선수반</td></tr><tr><th scope="row">목요일</th><td>16:20–17:20 기본반<br>17:30–18:30 기본반<br>18:30–20:30 선수반</td></tr><tr><th scope="row">금요일</th><td>16:20–17:20 기본반<br>17:30–18:30 기본반<br>18:30–20:30 선수반</td></tr><tr><th scope="row">토요일</th><td>09:00–09:30 키즈 스포츠 (2–4 y)<br>09:30–10:00 키즈 스포츠 (2–4 y)<br>10:00–11:00 기본반<br>11:15–12:15 아크로바틱 (Lv 1–2)<br>14:00–15:00 기본반<br>15:00–17:00 선수반</td></tr><tr><th scope="row">일요일</th><td>10:00–11:00 기본반<br>11:15–12:15 아크로바틱 (Lv 3–4)<br>14:00–15:00 기본반<br>15:00–17:00 선수반</td></tr></tbody>
+        </table>
+      </section><!--/ssr:timetable--></div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ================= FACEBOOK ================= -->
+    <section class="section fb" id="facebook">
+      <div class="container">
+        <div class="section__head" data-reveal>
+          <p class="kicker" data-i18n="fb.kicker">페이스북</p>
+          <h2 class="h2" data-i18n="fb.title">페이스북에서 만나요</h2>
+          <p class="lead" data-i18n="fb.lead">소식, 대회 결과, 승급 심사 일정, 수업 영상을 ดราก้อนยิม เทควันโด ภูเก็ต 페이지에서 매주 업데이트합니다.</p>
+          <div class="fb__actions">
+            <a class="btn btn--fb" href="https://www.facebook.com/dragongymtaekwondo" target="_blank" rel="noopener" data-magnetic>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4v2H7v4h3v6h4v-6h3l1-4h-4V8.5c0-.3.2-.5.5-.5z"/></svg>
+              <span data-i18n="fb.follow">페이지 팔로우</span>
+            </a>
+            <a class="btn btn--ghost-dark" data-contact="messenger" href="https://m.me/dragongymtaekwondo" target="_blank" rel="noopener" data-magnetic>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.5 2 2 6.1 2 11.3c0 3 1.5 5.6 3.8 7.3V22l3.5-1.9c.9.2 1.8.4 2.7.4 5.5 0 10-4.1 10-9.2S17.5 2 12 2zm1 12.4-2.6-2.7-5 2.7 5.5-5.8 2.6 2.7 4.9-2.7-5.4 5.8z"/></svg>
+              <span data-i18n="fb.message">메시지 보내기</span>
+            </a>
+          </div>
+        </div>
+        <!-- 최신 게시물 피드: feed.json (GitHub Actions 가 공개 페이지에서 주기 수집) 을 페이스북 카드처럼 그린다 -->
+        <div class="feed-head" data-reveal>
+          <h3 class="h3" data-i18n="fb.timeline">최신 게시물</h3>
+          <small class="feed-head__updated" id="feedUpdated"></small>
+        </div>
+        <div class="feed" id="feed" aria-live="polite">
+          <noscript><a href="https://www.facebook.com/dragongymtaekwondo">facebook.com/dragongymtaekwondo</a></noscript>
+        </div>
+        <div class="feed-more">
+          <a class="btn btn--fb btn--sm" href="https://www.facebook.com/dragongymtaekwondo" target="_blank" rel="noopener" data-i18n="fb.morePosts">페이스북에서 전체 게시물 보기</a>
+        </div>
+        <div class="ig" id="instagram" data-reveal>
+          <div class="ig__head">
+            <h3 class="h3"><span class="ig__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></span>Instagram · <span data-i18n="ig.title">DRAGON TAEKWONDO</span></h3>
+            <a class="btn btn--ig btn--sm" href="https://www.instagram.com/dragon_gym_taekwondo/" target="_blank" rel="noopener">@dragon_gym_taekwondo</a>
+          </div>
+          <div class="ig__grid" id="igGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TRIAL ================= -->
+    <section class="section trial" id="trial">
+      <div class="container trial__grid">
+        <div class="trial__text" data-reveal>
+          <p class="kicker" data-i18n="trial.kicker">무료 체험</p>
+          <h2 class="h2" data-i18n="trial.title">무료 체험 수업 신청</h2>
+          <p class="lead" data-i18n="trial.lead">LINE 이나 WhatsApp 으로 바로 문의하세요. 회원가입 없이 당일 답변드립니다.</p>
+          <div class="bring">
+            <h3 class="h3" data-i18n="trial.bring">준비물</h3>
+            <ul>
+              <li data-i18n="trial.bring1">편한 운동복과 물병</li>
+              <li data-i18n="trial.bring2">10분 일찍 도착</li>
+              <li data-i18n="trial.bring3">보호자는 매트 옆에서 참관 가능</li>
+            </ul>
+          </div>
+          <div class="trial__phones" id="trialPhones"><!--ssr:phones--><a href="tel:+66869515115"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.6 3.6a1 1 0 0 1-.25 1l-2.25 2.2z"/></svg>086 951 5115 <small>대표번호</small></a><a href="tel:+66993699565"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.6 3.6a1 1 0 0 1-.25 1l-2.25 2.2z"/></svg>099 369 9565 <small>수안루앙</small></a><a href="tel:+66993652365"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.6 3.6a1 1 0 0 1-.25 1l-2.25 2.2z"/></svg>099 365 2365 <small>파이 코치</small></a><a href="tel:+66880082331"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.6 3.6a1 1 0 0 1-.25 1l-2.25 2.2z"/></svg>088 008 2331 <small>바스 코치</small></a><!--/ssr:phones--></div>
+        </div>
+        <!-- 문의는 채팅 앱으로 바로 연결 (모바일: 버튼이 앱을 연다 / PC: QR 을 휴대폰으로 스캔) -->
+        <div class="contact" data-reveal>
+          <h3 class="h3" data-i18n="contact.title">채팅으로 문의하기</h3>
+          <p class="contact__hint" data-i18n="contact.hint">아이 이름·나이·희망 지점을 알려 주시면 체험 날짜를 잡아 드립니다. 휴대폰에서는 버튼을 누르면 앱이 바로 열리고, PC 에서는 휴대폰으로 QR 을 스캔하세요.</p>
+          <div class="contact__grid">
+            <a class="chat chat--line" data-contact="line" href="https://line.me/ti/p/K2-bgRDOkr" target="_blank" rel="noopener">
+              <img data-contact-qr="line" src="../assets/line-qr.png" alt="LINE QR code" width="360" height="360" loading="lazy">
+              <span class="chat__btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.2 7.9.3.1.8.2.9.5.1.3 0 .7 0 1l-.2 1c0 .3-.2 1.1 1 .6 1.2-.5 6.3-3.7 8.6-6.4C21.6 14 22 12.6 22 11c0-4.4-4.5-8-10-8z"/></svg><span data-i18n="contact.line">LINE 으로 채팅</span></span>
+            </a>
+            <a class="chat chat--wa" data-contact="whatsapp" href="https://wa.me/qr/YKCJST5QMUUOA1?s=p" target="_blank" rel="noopener">
+              <img data-contact-qr="whatsapp" src="../assets/whatsapp-qr.png" alt="WhatsApp QR code" width="360" height="360" loading="lazy">
+              <span class="chat__btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.3z"/></svg><span data-i18n="contact.wa">WhatsApp 으로 채팅</span></span>
+            </a>
+          </div>
+          <a class="chat-row" data-contact="messenger" href="https://m.me/dragongymtaekwondo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.5 2 2 6.1 2 11.3c0 3 1.5 5.6 3.8 7.3V22l3.5-1.9c.9.2 1.8.4 2.7.4 5.5 0 10-4.1 10-9.2S17.5 2 12 2zm1 12.4-2.6-2.7-5 2.7 5.5-5.8 2.6 2.7 4.9-2.7-5.4 5.8z"/></svg><span data-i18n="contact.fb">또는 Facebook Messenger 로 문의</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section class="section faq" id="faq">
+      <div class="container container--narrow">
+        <div class="section__head" data-reveal>
+          <p class="kicker" data-i18n="faq.kicker">자주 묻는 질문</p>
+          <h2 class="h2" data-i18n="faq.title">학부모님이 자주 묻는 질문</h2>
+        </div>
+        <div class="faq__list" data-reveal-group>
+          <details class="faq__item"><summary data-i18n="faq.q1">몇 살부터 시작할 수 있나요?</summary><p data-i18n="faq.a1">키즈 스포츠는 2–3세부터, 기본 태권도반은 5세 전후부터 시작합니다. 나이 상한은 없습니다.</p></details>
+          <details class="faq__item"><summary data-i18n="faq.q2">경험이 있어야 하나요?</summary><p data-i18n="faq.a2">아니요. 기본반은 처음부터 가르치며 승급 심사가 정기적으로 있습니다.</p></details>
+          <details class="faq__item"><summary data-i18n="faq.q3">수강료는 얼마인가요?</summary><p data-i18n="faq.a3">월 단위이며 등록한 지점에서 횟수 제한 없이 수업을 들을 수 있습니다. 현재 요금은 LINE 이나 전화로 문의해 주세요.</p></details>
+          <details class="faq__item"><summary data-i18n="faq.q4">체험 수업은 정말 무료인가요?</summary><p data-i18n="faq.a4">네. 첫 체험은 무료입니다. 아이 이름·나이·희망 지점만 미리 알려 주세요.</p></details>
+          <details class="faq__item"><summary data-i18n="faq.q5">도복을 바로 사야 하나요?</summary><p data-i18n="faq.a5">아니요. 체험은 운동복으로 가능하며, 등록 후 도장에서 도복을 구입하면 됩니다.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <img src="../assets/logo.png" alt="Dragon Gym Taekwondo logo" width="72" height="72">
+        <p><strong>Dragon Gym Taekwondo Phuket</strong><br><span lang="th">ดราก้อนยิม เทควันโด ภูเก็ต</span></p>
+        <p class="footer__tag" data-i18n="footer.tag">오늘 훈련하고, 내일 더 강해지자</p>
+      </div>
+      <div>
+        <h4 data-i18n="footer.links">바로가기</h4>
+        <ul>
+          <li><a href="#about" data-i18n="nav.about">도장 소개</a></li>
+          <li><a href="#team" data-i18n="nav.team">코치진 &amp; 선수</a></li>
+          <li><a href="#programs" data-i18n="nav.programs">프로그램</a></li>
+          <li><a href="#schedule" data-i18n="nav.schedule">시간표</a></li>
+          <li><a href="#trial" data-i18n="nav.trial">무료 체험</a></li>
+          <li><a href="https://www.facebook.com/dragongymtaekwondo" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://www.instagram.com/dragon_gym_taekwondo/" target="_blank" rel="noopener">Instagram</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="footer.branches">지점</h4>
+        <ul id="footerBranches"><!--ssr:footerBranches--><li><a href="https://www.google.com/maps/search/?api=1&amp;query=7.881482,98.3751723&amp;query_place_id=ChIJRR0aUOcxUDARZ1M5sZDEtws" target="_blank" rel="noopener">수안루앙 (본관)</a></li><li><a href="https://www.google.com/maps?q=Limelight+Phuket,+2/23+Dibuk+Rd,+Tambon+Talat+Yai,+Mueang+Phuket+District,+Phuket+83000&amp;ftid=0x305031f75a6dec53:0x2fee43914d396841" target="_blank" rel="noopener">라임라이트</a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=7.9815713,98.3543901&amp;query_place_id=ChIJv7B6QgA3UDARr1on4FwEXXw" target="_blank" rel="noopener">탈랑</a></li><!--/ssr:footerBranches--></ul>
+      </div>
+      <div>
+        <h4 data-i18n="footer.contact">연락처</h4>
+        <ul>
+          <li><a href="tel:+66869515115">086 951 5115</a></li>
+          <li><a data-contact="messenger" href="https://m.me/dragongymtaekwondo" target="_blank" rel="noopener">Messenger</a></li>
+          <li><a data-contact="line" href="https://line.me/ti/p/K2-bgRDOkr" target="_blank" rel="noopener">LINE</a></li>
+          <li><a data-contact="whatsapp" href="https://wa.me/qr/YKCJST5QMUUOA1?s=p" target="_blank" rel="noopener">WhatsApp</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <small>© <span id="year"></span> Dragon Gym Taekwondo Phuket</small>
+      <a href="#top" class="totop" data-i18n="footer.top">맨 위로</a>
+    </div>
+  </footer>
+
+  <!-- 플로팅 채팅 버튼: 누르면 앱으로 바로 연결 -->
+  <div class="fabs">
+    <a class="fab fab--wa" data-contact="whatsapp" href="https://wa.me/qr/YKCJST5QMUUOA1?s=p" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.3z"/></svg><span>WhatsApp</span></a>
+    <a class="fab" id="fab" data-contact="line" href="https://line.me/ti/p/K2-bgRDOkr" target="_blank" rel="noopener" aria-label="LINE"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.2 7.9.3.1.8.2.9.5.1.3 0 .7 0 1l-.2 1c0 .3-.2 1.1 1 .6 1.2-.5 6.3-3.7 8.6-6.4C21.6 14 22 12.6 22 11c0-4.4-4.5-8-10-8z"/></svg><span>LINE</span></a>
+  </div>
+
+  <!-- 라이트박스 (포스터 / LINE QR) -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="lightbox__panel">
+      <button class="lightbox__close" id="lbClose" type="button" aria-label="Close" data-i18n-aria="lb.close">×</button>
+      <img id="lbImg" src="" alt="">
+      <button class="lightbox__nav lightbox__nav--prev" id="lbPrev" type="button" aria-label="Previous" hidden>‹</button>
+      <button class="lightbox__nav lightbox__nav--next" id="lbNext" type="button" aria-label="Next" hidden>›</button>
+      <p class="lightbox__caption" id="lbCaption"></p>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" referrerpolicy="no-referrer" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js" defer></script>
+  <script src="../data.js?v=28" defer></script>
+  <script src="../render.js?v=1" defer></script>
+  <script src="../main.js?v=29" defer></script>
+</body>
+</html>

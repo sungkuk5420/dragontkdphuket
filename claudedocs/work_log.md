@@ -111,3 +111,13 @@
    - 화면이 태국어 HTML+JS 라 JS 를 안 돌리는 AI 크롤러는 지점·시간표·영문 문구를 못 본다 → data.js 사전과 content/*.json 에서 영문 llms.txt 를 생성(손으로 한 번 더 적으면 관리자 수정과 어긋남).
    - robots.txt 는 Disallow 를 Allow 앞에 둠: 첫 일치 방식 파서(파이썬 표준 등)에서는 기존 순서로 /admin/ 이 열려 있었다. 표준 파서로 16개 봇의 / 허용·/admin/ 차단 확인.
    - 보류: 배포 워크플로에 `node scripts/build-llms.mjs` 단계 추가는 CI 수정이라 미실행 — 그 전까지 관리자 페이지에서 내용이 바뀌면 llms.txt 는 손으로 재생성해야 한다. 커밋 이 항목 아래 해시.
+
+2. feat(seo): 언어별 주소(/ · /en/ · /ko/) 사전 렌더링 — 문구·지점·전체 시간표·코치진·JSON-LD 를 HTML 글자로, 사이트맵 hreflang, IndexNow 키
+   - 화면 조각을 render.js 로 빼 main.js 와 빌드(build-pages.mjs)가 같이 쓴다(두 번 적으면 크롤러용 HTML 과 화면이 어긋남). 언어 버튼은 치환 대신 링크, 옛 ?lang= 과 저장된 선택은 <head> 인라인 스크립트가 새 주소로 옮김.
+   - JSON-LD 는 손으로 적던 것을 branches.json 에서 생성(라임라이트 운영시간이 빠져 있었다). 구조화 주소는 한 줄 영문 주소를 쉼표로 나눈 것이라 시·군 구분이 원래 손글씨와 조금 다르다.
+   - 미완: 배포 워크플로에 빌드 단계 추가(CI 수정)는 사용자 확인 대기 — 그 전까지 관리자 저장 뒤 크롤러용 HTML 은 손으로 재빌드. Bing 웹마스터 도구는 미로그인이라 미등록, IndexNow 전송은 main 배포 뒤. 커밋 이 항목 아래 해시.
+
+2. ci(pages): 액션을 Node 24 런타임 버전으로 올리고 배포 직전에 llms.txt 를 다시 생성
+   - checkout v4→v7, setup-node v4→v7, configure-pages v5→v6, upload-pages-artifact v3→v5, deploy-pages v4→v5, setup-chrome v1→v2(각 action.yml 에서 node24 확인).
+   - setup-chrome v2 는 기본이 stable 로 바뀌어 `chrome-version: latest` 로 v1 때 동작 유지(페이스북 수집기가 브라우저 차이에 민감). upload-pages-artifact v4+ 는 dotfile 을 빼지만 site/ 의 dotfile 은 .nojekyll 뿐이고 Actions 배포라 무관.
+   - CI 에서 만든 llms.txt 는 레포에 되돌려 커밋하지 않음(배포본 기준). 미검증: 워크플로는 main 에서만 돌아 머지 후 첫 실행으로 확인해야 한다.

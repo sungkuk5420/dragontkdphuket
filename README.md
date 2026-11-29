@@ -3,7 +3,8 @@ https://www.facebook.com/dragongymtaekwondo/reels/
 # Dragon Gym Taekwondo Phuket — 공식 사이트
 
 푸켓 태권도장 **Dragon Gym Taekwondo**(ดราก้อนยิม เทควันโด ภูเก็ต) 의 원페이지 사이트.
-빌드 없는 정적 HTML/CSS/JS 이고 GitHub Pages 에 무료로 배포한다. DB·서버 없음.
+정적 HTML/CSS/JS 이고 GitHub Pages 에 무료로 배포한다. DB·서버 없음. 언어별 페이지(`/` 태국어 · `/en/` · `/ko/`)는
+`node scripts/build-pages.mjs` 가 미리 만들어 커밋한다(의존성 없음 — node 만 있으면 된다).
 
 - 운영 URL: https://dragongymphuket.com/ (GitHub Pages 커스텀 도메인, 기존 sungkuk5420.github.io/dragontkdphuket 은 자동 이동)
 - 페이스북: https://www.facebook.com/dragongymtaekwondo · 인스타: https://www.instagram.com/dragon_gym_taekwondo/
@@ -13,16 +14,23 @@ https://www.facebook.com/dragongymtaekwondo/reels/
 
 ```
 site/
-  index.html        원페이지(히어로·소개·프로그램·지점+지도·시간표·페이스북·체험문의·FAQ) + JSON-LD
+  index.html        원페이지(히어로·소개·프로그램·지점+지도·시간표·페이스북·체험문의·FAQ) + JSON-LD. 태국어 원본이자 /en/·/ko/ 의 틀.
+                    <!--ssr:이름--> 사이는 build-pages.mjs 가 채우는 자리(지점·시간표·코치진·JSON-LD·hreflang) — 손으로 고치지 않는다
+  en/ ko/           생성물: 영어·한국어 페이지(index.html). 직접 고치지 않는다
+  render.js         지점 카드·전체 시간표·코치진 HTML 조각 — 화면(main.js)과 사전 렌더링(build-pages.mjs)이 같이 쓴다
   styles.css        디자인 토큰(금/검/적), 섹션 스타일, 리빌 애니메이션
-  main.js           인터랙션(GSAP·Lenis·커서·틸트·시간표 실시간 하이라이트·지도·폼·언어 전환 ไทย/EN/한국어)
+  main.js           인터랙션(GSAP·Lenis·커서·틸트·시간표 실시간 하이라이트·지도·폼)
   data.js           프로그램 정의·영어/한국어 번역 + content/*.json 로더(window.DGT_READY)
   content/          관리자 페이지가 편집하는 데이터: branches.json(지점·시간표) team.json(코치진·선수) social.json(인스타·릴스) contact.json(LINE·WhatsApp·Messenger)
   admin/            자체 관리자 화면(빌드 없음): index.html·admin.css·app.js(화면) auth.js(비밀번호 잠금) repo.js(GitHub API)
   feed.json, feed/img/  페이스북 최신 게시물(자동 수집 결과 — 손으로 고치지 않는다)
 scripts/fetch-fb-feed.mjs   공개 페이스북 페이지 → feed.json 수집기 (헤드리스 Chrome, 키 불필요)
   assets/           로고(포스터에서 추출)·LINE QR·시간표 포스터(webp/jpg)·OG 이미지
-  robots.txt sitemap.xml site.webmanifest .nojekyll
+  robots.txt sitemap.xml(생성물, hreflang 포함) llms.txt(생성물) site.webmanifest .nojekyll
+  <32자리>.txt      IndexNow 키 파일(Bing 에 주소를 알릴 때의 소유 증명) — 지우지 않는다
+scripts/build-pages.mjs     index.html·data.js·content/*.json → 언어별 페이지 + sitemap.xml
+scripts/build-llms.mjs      같은 원본 → llms.txt (AI 용 요약)
+scripts/indexnow.mjs        배포 뒤 사이트맵의 주소를 IndexNow(Bing)로 보낸다
 .github/workflows/pages.yml   main push·6시간마다: 페이스북 피드 수집 → 커밋 → site/ 를 GitHub Pages 로 배포
 ```
 
@@ -36,19 +44,23 @@ cd site
 python -m http.server 5190     # http://127.0.0.1:5190/
 ```
 
-언어: 기본 태국어. 상단 버튼(ไทย / EN / 한국어)으로 전환하며 선택은 브라우저에 저장된다.
-공유 링크는 `?lang=en`, `?lang=ko` 로 언어를 지정할 수 있다.
+언어: 주소가 곧 언어다 — `/` 태국어(기본), `/en/` 영어, `/ko/` 한국어. 상단 링크(ไทย / EN / 한국어)로 옮겨 가며 선택은
+브라우저에 저장된다(다음에 `/` 로 들어오면 고른 언어로 보낸다). 옛 공유 링크 `?lang=en`, `?lang=ko` 는 새 주소로 자동 이동한다.
+검색엔진·AI 크롤러가 스크립트 없이 읽도록 각 언어 HTML 에 문구·지점·전체 시간표·코치진이 글자로 들어 있다.
 
 ## 배포 (GitHub Pages, 무료)
 
 1. 레포를 **public** 으로 전환한다(무료 플랜은 private 레포에 Pages 를 허용하지 않는다).
 2. Settings → Pages → Source 를 **GitHub Actions** 로 선택한다.
 3. `main` 에 push 하면 `.github/workflows/pages.yml` 이 `site/` 를 올린다.
-4. 커스텀 도메인을 붙이면 `index.html`(canonical/OG/JSON-LD), `robots.txt`, `sitemap.xml`, `data.js` 의
-   `siteUrl` 을 함께 바꾼다.
+4. 커스텀 도메인을 붙이면 `index.html`(canonical/OG), `robots.txt`, `data.js` 의 `siteUrl` 을 바꾸고 빌드를 다시 돌린다
+   (JSON-LD·hreflang·`sitemap.xml` 은 `siteUrl` 에서 만들어진다).
 
 ## 내용 바꾸기
 
+- **문구·지점·시간표·코치진을 고친 뒤에는 `node scripts/build-pages.mjs` 와 `node scripts/build-llms.mjs` 를 돌려 함께 커밋한다.**
+  안 돌려도 화면은 최신 내용으로 그려지지만(스크립트가 다시 그린다), 검색엔진·AI 가 읽는 HTML·JSON-LD·llms.txt 는 옛 내용으로 남는다.
+  관리자 페이지 저장은 이 빌드를 돌리지 않는다 — 배포 워크플로에 빌드 단계를 넣기 전까지는 손으로 돌려야 한다.
 - 페이스북 피드는 자동이다. 바로 갱신하려면 Actions 에서 워크플로를 수동 실행하거나 로컬에서 `node scripts/fetch-fb-feed.mjs` 후 커밋한다.
 
 - **관리자 페이지 `https://dragongymphuket.com/admin/`** (자체 화면, DB·서버 없음, tkd.reizwings.jp 관리자와 같은 구성):
@@ -70,11 +82,11 @@ python -m http.server 5190     # http://127.0.0.1:5190/
     레포가 공개라 장부는 `admin-data/members.enc.json` 에 **암호문으로만** 둔다(site/ 밖 — 배포·재배포 없음). 장부 키는 무작위 AES-256 이고
     관리자 비밀번호와 **복구 코드**(장부를 처음 만들 때 한 번 보여 줌)로 각각 감싸 `auth.json` 의 `ledger` 에 둔다. 비밀번호 변경은 키를 다시 감싸고,
     "비밀번호를 잊었어요" 재설정은 복구 코드가 있어야 장부를 살린다(없으면 장부는 못 연다). 커밋 메시지에는 관원 정보를 넣지 않는다.
-- 관리자 페이지에 없는 것: 문구·번역(`data.js` 의 `i18n`, `index.html`),
-  프로그램 정의(`data.js` 의 `programs`), JSON-LD 의 지점 정보(`index.html`).
+- 관리자 페이지에 없는 것: 문구·번역(`data.js` 의 `i18n`, `index.html`), 프로그램 정의(`data.js` 의 `programs`).
+  JSON-LD 의 지점 정보(주소·좌표·전화·운영시간)는 `content/branches.json` 에서 빌드가 만든다.
 - 문구: HTML 원문이 태국어(기본). 영어·한국어는 `data.js` 의 `i18n.en` / `i18n.ko` (키는 HTML 의 `data-i18n`).
-  태국어 문구를 고치면 `index.html` 을, 영어·한국어는 `data.js` 를 고친다.
-- CSS/JS 를 고치면 `index.html` 의 `?v=` 캐시버스팅 숫자를 올린다.
+  태국어 문구를 고치면 `index.html` 을, 영어·한국어는 `data.js` 를 고친다. 영어·한국어 페이지의 제목·설명은 `data.js` 의 `meta.*` 키.
+- CSS/JS 를 고치면 `index.html` 의 `?v=` 캐시버스팅 숫자를 올리고 빌드를 다시 돌린다.
 
 ## 확인 필요 (도장 측)
 

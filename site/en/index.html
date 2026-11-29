@@ -1,0 +1,830 @@
+<!doctype html>
+<!-- 생성 파일 — 직접 고치지 않는다. 원본: site/index.html · site/data.js · site/content/*.json → node scripts/build-pages.mjs -->
+<html lang="en" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dragon Gym Taekwondo Phuket | Kids &amp; Athlete Taekwondo Classes — Suan Luang · Limelight · Thalang</title>
+  <meta name="description" content="Taekwondo school in Phuket, teaching for over 10 years under Korean head coach Yong Taek Yoo. Kids Sport (2–5 y), Basic, Acrobatics and Athlete classes at Suan Luang (main gym), Limelight and Thalang. Free trial class — book on LINE or WhatsApp.">
+  <link rel="canonical" href="https://dragongymphuket.com/en/">
+  <meta name="theme-color" content="#0b0b0c">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Dragon Gym Taekwondo Phuket">
+  <meta property="og:title" content="Dragon Gym Taekwondo Phuket — taekwondo classes for kids and athletes">
+  <meta property="og:description" content="Taekwondo for 2-year-olds to national-team athletes at three gyms in Phuket: Suan Luang (main gym), Limelight and Thalang. Free trial class.">
+  <meta property="og:url" content="https://dragongymphuket.com/en/">
+  <meta property="og:image" content="https://dragongymphuket.com/assets/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <!-- 언어별 주소(hreflang)와 og:locale — scripts/build-pages.mjs 가 채운다 -->
+  <!--ssr:alternates-->
+  <link rel="alternate" hreflang="th" href="https://dragongymphuket.com/">
+  <link rel="alternate" hreflang="en" href="https://dragongymphuket.com/en/">
+  <link rel="alternate" hreflang="ko" href="https://dragongymphuket.com/ko/">
+  <link rel="alternate" hreflang="x-default" href="https://dragongymphuket.com/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="th_TH">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <!--/ssr:alternates-->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Dragon Gym Taekwondo Phuket — taekwondo classes for kids and athletes">
+  <meta name="twitter:description" content="Taekwondo for 2-year-olds to national-team athletes at three gyms in Phuket: Suan Luang (main gym), Limelight and Thalang. Free trial class.">
+  <meta name="twitter:image" content="https://dragongymphuket.com/assets/og-cover.jpg">
+
+  <link rel="icon" href="../assets/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/icon-192.png">
+  <link rel="manifest" href="../site.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Kanit:wght@600;700&family=Noto+Sans+Thai:wght@400;500;600&family=Source+Sans+3:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&family=Black+Han+Sans&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="../styles.css?v=26">
+
+  <!-- 구조화 데이터: 조직 + 지점 3곳 + FAQ — scripts/build-pages.mjs 가 content/*.json 에서 만든다 (손으로 고치지 않는다) -->
+  <!--ssr:jsonld-->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SportsOrganization",
+      "@id": "https://dragongymphuket.com/#org",
+      "name": "Dragon Gym Taekwondo Phuket",
+      "alternateName": [
+        "ดราก้อนยิม เทควันโด ภูเก็ต",
+        "드래곤짐 태권도 푸켓",
+        "Dragon Taekwondo Phuket"
+      ],
+      "url": "https://dragongymphuket.com/",
+      "logo": "https://dragongymphuket.com/assets/logo.png",
+      "image": "https://dragongymphuket.com/assets/og-cover.jpg",
+      "sport": "Taekwondo",
+      "telephone": "+66869515115",
+      "sameAs": [
+        "https://www.facebook.com/dragongymtaekwondo",
+        "https://www.instagram.com/dragon_gym_taekwondo/"
+      ],
+      "location": [
+        {
+          "@id": "https://dragongymphuket.com/#suanluang"
+        },
+        {
+          "@id": "https://dragongymphuket.com/#limelight"
+        },
+        {
+          "@id": "https://dragongymphuket.com/#thalang"
+        }
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://dragongymphuket.com/#website",
+      "url": "https://dragongymphuket.com/",
+      "name": "Dragon Gym Taekwondo Phuket",
+      "inLanguage": [
+        "th",
+        "en",
+        "ko"
+      ],
+      "publisher": {
+        "@id": "https://dragongymphuket.com/#org"
+      }
+    },
+    {
+      "@type": "SportsActivityLocation",
+      "@id": "https://dragongymphuket.com/#suanluang",
+      "name": "Dragon Gym Taekwondo — Suan Luang (HQ)",
+      "url": "https://dragongymphuket.com/en/#branches",
+      "image": "https://dragongymphuket.com/assets/schedule-suanluang.webp",
+      "parentOrganization": {
+        "@id": "https://dragongymphuket.com/#org"
+      },
+      "telephone": "+66869515115",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "4/1 Virat Hongyok Rd (Suan Luang), Talat Nuea",
+        "addressLocality": "Mueang Phuket",
+        "addressRegion": "Phuket",
+        "postalCode": "83000",
+        "addressCountry": "TH"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 7.881482,
+        "longitude": 98.3751723
+      },
+      "hasMap": "https://www.google.com/maps/search/?api=1&query=7.881482,98.3751723&query_place_id=ChIJRR0aUOcxUDARZ1M5sZDEtws",
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Tuesday",
+            "Wednesday",
+            "Friday"
+          ],
+          "opens": "16:20",
+          "closes": "20:30"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Thursday",
+          "opens": "15:00",
+          "closes": "20:30"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Saturday",
+          "opens": "09:00",
+          "closes": "18:30"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Sunday",
+          "opens": "10:00",
+          "closes": "18:30"
+        }
+      ]
+    },
+    {
+      "@type": "SportsActivityLocation",
+      "@id": "https://dragongymphuket.com/#limelight",
+      "name": "Dragon Gym Taekwondo — Limelight",
+      "url": "https://dragongymphuket.com/en/#branches",
+      "image": "https://dragongymphuket.com/assets/schedule-red.webp",
+      "parentOrganization": {
+        "@id": "https://dragongymphuket.com/#org"
+      },
+      "telephone": "+66869515115",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Limelight Phuket, 2/23 Dibuk Rd, Talat Yai",
+        "addressLocality": "Mueang Phuket",
+        "addressRegion": "Phuket",
+        "postalCode": "83000",
+        "addressCountry": "TH"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 7.8862402,
+        "longitude": 98.3919712
+      },
+      "hasMap": "https://www.google.com/maps?q=Limelight+Phuket,+2/23+Dibuk+Rd,+Tambon+Talat+Yai,+Mueang+Phuket+District,+Phuket+83000&ftid=0x305031f75a6dec53:0x2fee43914d396841",
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Tuesday",
+            "Wednesday",
+            "Thursday"
+          ],
+          "opens": "16:20",
+          "closes": "20:30"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Friday",
+          "opens": "15:15",
+          "closes": "20:30"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Saturday",
+            "Sunday"
+          ],
+          "opens": "10:00",
+          "closes": "17:00"
+        }
+      ]
+    },
+    {
+      "@type": "SportsActivityLocation",
+      "@id": "https://dragongymphuket.com/#thalang",
+      "name": "Dragon Gym Taekwondo — Thalang",
+      "url": "https://dragongymphuket.com/en/#branches",
+      "image": "https://dragongymphuket.com/assets/schedule-yellow.webp",
+      "parentOrganization": {
+        "@id": "https://dragongymphuket.com/#org"
+      },
+      "telephone": "+66869515115",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Srisoonthorn Rd (X9J3+JQ2), Si Sunthon, Thalang",
+        "addressLocality": "Phuket",
+        "addressRegion": "Phuket",
+        "postalCode": "83110",
+        "addressCountry": "TH"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 7.9815713,
+        "longitude": 98.3543901
+      },
+      "hasMap": "https://www.google.com/maps/search/?api=1&query=7.9815713,98.3543901&query_place_id=ChIJv7B6QgA3UDARr1on4FwEXXw",
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
+          "opens": "16:20",
+          "closes": "20:30"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Saturday",
+          "opens": "09:00",
+          "closes": "17:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Sunday",
+          "opens": "10:00",
+          "closes": "17:00"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://dragongymphuket.com/en/#faq",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What age can my child start?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Kids Sport classes start from 2–3 years old. Basic taekwondo classes start from about 5 years old, with no upper age limit."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does my child need experience?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Basic classes start from zero and belt tests are held regularly."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does it cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Fees are monthly with unlimited classes at your branch. Please ask for current prices on LINE or by phone."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the trial class really free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The first trial is free — just send the child's name, age and preferred branch in advance."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do we need to buy a uniform right away?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Wear sportswear for the trial. After enrolling you can buy a dobok from the gym."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <!--/ssr:jsonld-->
+
+  <!-- 옛 공유 링크(?lang=en)와 저장된 언어 선택을 언어별 주소(/en/, /ko/)로 보낸다. 본문이 그려지기 전에 옮긴다 -->
+  <script>
+  (function () {
+    var h = document.documentElement, page = h.lang, root = h.getAttribute('data-root') || '';
+    var want = (location.search.match(/[?&]lang=(th|en|ko)(?:&|$)/) || [])[1];
+    if (!want && page === 'th') { try { want = localStorage.getItem('dgt-lang'); } catch (e) { /* 저장소 차단 환경 */ }
+    }
+    if (want && want !== page && /^(th|en|ko)$/.test(want)) location.replace((want === 'th' ? (root || './') : root + want + '/') + location.hash);
+  })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#about">Skip to content</a>
+  <div id="fb-root"></div>
+  <div class="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"></span></div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <!-- ================= NAV ================= -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a class="nav__brand" href="#top" aria-label="Dragon Gym Taekwondo Phuket — home">
+        <img src="../assets/logo.png" alt="" width="44" height="44">
+        <span class="nav__brand-text"><strong>DRAGON GYM</strong><small>TAEKWONDO PHUKET</small></span>
+      </a>
+      <nav class="nav__links" id="navLinks" aria-label="Primary">
+        <a href="#about" data-i18n="nav.about">About</a>
+        <a href="#team" data-i18n="nav.team">Coaches &amp; Athletes</a>
+        <a href="#programs" data-i18n="nav.programs">Programs</a>
+        <a href="#branches" data-i18n="nav.branches">Branches &amp; Map</a>
+        <a href="#schedule" data-i18n="nav.schedule">Schedule</a>
+        <a href="#facebook" data-i18n="nav.facebook">Facebook</a>
+        <a href="#trial" data-i18n="nav.trial">Free trial</a>
+      </nav>
+      <div class="nav__actions">
+        <div class="lang" role="group" aria-label="Language">
+          <a href="../" data-set-lang="th" lang="th" hreflang="th">ไทย</a>
+          <a href="../en/" data-set-lang="en" aria-current="true" lang="en" hreflang="en">EN</a>
+          <a href="../ko/" data-set-lang="ko" lang="ko" hreflang="ko">한국어</a>
+        </div>
+        <a class="btn btn--gold btn--sm" href="#trial" data-magnetic data-i18n="nav.cta">Book trial</a>
+        <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="hero">
+      <canvas class="hero__canvas" id="heroCanvas" aria-hidden="true"></canvas>
+      <div class="hero__strokes" aria-hidden="true">
+        <span class="stroke stroke--1"></span>
+        <span class="stroke stroke--2"></span>
+        <span class="stroke stroke--3"></span>
+      </div>
+      <img class="hero__dragon" src="../assets/logo.png" alt="" aria-hidden="true" data-parallax="0.06">
+      <div class="hero__inner">
+        <p class="hero__kicker" data-i18n="hero.kicker">Taekwondo school in Phuket · est. 10+ years</p>
+        <h1 class="hero__title" id="heroTitle">
+          <span class="hero__line" data-i18n="hero.title1">Dragon Gym</span>
+          <span class="hero__line hero__line--gold" data-i18n="hero.title2">Taekwondo</span>
+          <span class="hero__line hero__line--outline" data-i18n="hero.title3">Phuket</span>
+        </h1>
+        <p class="hero__thai" lang="th">ดราก้อนยิม เทควันโด ภูเก็ต</p>
+        <p class="hero__lead" data-i18n="hero.lead">Train today, be strong tomorrow. Taekwondo classes from 2-year-olds to national-team athletes at our main gym in Suan Luang, plus Limelight in Old Town and Thalang.</p>
+        <div class="hero__cta">
+          <a class="btn btn--gold" href="#trial" data-magnetic data-i18n="hero.cta1">Book a free trial</a>
+          <a class="btn btn--ghost" href="#schedule" data-magnetic data-i18n="hero.cta2">See the schedule</a>
+        </div>
+        <ul class="stats" aria-label="Key facts">
+          <li><strong data-count="10" data-suffix="+">10+</strong><span data-i18n="stat.years">years teaching</span></li>
+          <li><strong data-count="3">3</strong><span data-i18n="stat.branches">branches in Phuket</span></li>
+          <li><strong data-count="2">2</strong><span data-i18n="stat.seagames">SEA Games gold (alumni)</span></li>
+          <li><strong data-count="2" data-suffix="y">2y</strong><span data-i18n="stat.age">starting age</span></li>
+        </ul>
+      </div>
+      <a class="hero__scroll" href="#about" aria-label="Scroll down"><span data-i18n="hero.scroll">Scroll</span><i></i></a>
+    </section>
+
+    <!-- ================= MARQUEE ================= -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Respect</span><span>Discipline</span><span>Never give up</span><span>Teamwork</span><span>Train today</span><span>Be strong tomorrow</span><span>เคารพ</span><span>มีวินัย</span><span>ไม่ยอมแพ้</span><span>สู้ไปด้วยกัน</span>
+        <span>Respect</span><span>Discipline</span><span>Never give up</span><span>Teamwork</span><span>Train today</span><span>Be strong tomorrow</span><span>เคารพ</span><span>มีวินัย</span><span>ไม่ยอมแพ้</span><span>สู้ไปด้วยกัน</span>
+      </div>
+    </div>
+
+    <!-- ================= ABOUT ================= -->
+    <section class="section about" id="about">
+      <div class="container about__grid">
+        <div class="about__text" data-reveal>
+          <p class="kicker" data-i18n="about.kicker">About the gym</p>
+          <h2 class="h2" data-i18n="about.title">We don't just teach. We build champions.</h2>
+          <p data-i18n="about.p1">Dragon Gym Taekwondo Phuket has been teaching on the island for more than ten years under Korean head coach Yong Taek Yoo and a team of professional instructors. We are a Ministry of Education licensed private school.</p>
+          <p data-i18n="about.p2">Our alumni include two-time SEA Games gold medallist Thanakrit "Hammann" Yodrak (2021, 2023), youth world and Asian medallists, and several Thai national-team members. What we are proudest of, though, is every child who grows up with confidence, discipline and respect.</p>
+          <p data-i18n="about.p3">Our main gym is in Suan Luang in the heart of Phuket Town, with branches at Limelight (Phuket Old Town) and Thalang in the north of the island, so families across Phuket can train close to home.</p>
+        </div>
+        <div class="about__side">
+        <figure class="champion" data-reveal>
+          <div class="champion__media">
+            <img src="../assets/champion-thanakrit.jpg" alt="Thanakrit Yodrak biting his SEA Games 2022 men's −58 kg gold medal" width="1020" height="765" loading="lazy" decoding="async">
+            <span class="champion__badge"><b>GOLD</b><small>SEA Games 2021 · 2023</small></span>
+          </div>
+          <figcaption class="champion__cap">
+            <p class="champion__label" data-i18n="champ.label">Champion alumnus</p>
+            <h3 class="champion__name" data-i18n="champ.name">Thanakrit "Hammann" Yodrak</h3>
+            <p class="champion__desc" data-i18n="champ.desc">Two-time SEA Games gold medallist (2021, 2023) · Thai national team</p>
+          </figcaption>
+        </figure>
+        <ul class="values" data-reveal-group>
+          <li class="value">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3z"/></svg>
+            <h3 data-i18n="value.respect">Respect</h3><p data-i18n="value.respect.d">For coaches, teammates and yourself.</p>
+          </li>
+          <li class="value">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V7a2 2 0 1 1 4 0v4m0-5a2 2 0 1 1 4 0v5m0-4a2 2 0 1 1 4 0v7a7 7 0 0 1-14 0v-2a2 2 0 1 1 4 0"/></svg>
+            <h3 data-i18n="value.discipline">Discipline</h3><p data-i18n="value.discipline.d">Show up, focus, repeat.</p>
+          </li>
+          <li class="value">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8m-4-4v4M6 3h12v5a6 6 0 0 1-12 0V3zM6 5H3v2a3 3 0 0 0 3 3m12-5h3v2a3 3 0 0 1-3 3"/></svg>
+            <h3 data-i18n="value.never">Never give up</h3><p data-i18n="value.never.d">Get back up every time you fall.</p>
+          </li>
+          <li class="value">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 11a4 4 0 1 0-8 0 4 4 0 0 0 8 0zm-9 10a5 5 0 0 1 10 0M4 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm16 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg>
+            <h3 data-i18n="value.team">Teamwork</h3><p data-i18n="value.team.d">Grow together as a team.</p>
+          </li>
+        </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TEAM (코치진·대표선수) ================= -->
+    <section class="section team" id="team">
+      <div class="container">
+        <div class="section__head" data-reveal>
+          <p class="kicker" data-i18n="team.kicker">Coaches &amp; athletes</p>
+          <h2 class="h2" data-i18n="team.title">Coached directly by Korean masters</h2>
+          <p class="lead" data-i18n="team.lead">Our training programme is led by coaches from South Korea, and Dragon Gym has produced several Thai national-team athletes.</p>
+        </div>
+        <div class="team__grid">
+          <article class="coach" data-reveal>
+            <figure class="coach__photo">
+              <picture>
+                <source srcset="../assets/team/coach-yoo.webp?v=4" type="image/webp">
+                <img src="../assets/team/coach-yoo.jpg?v=4" alt="Coach Yong Taek Yoo at the Paris 2024 Paralympic Games, holding a bronze medal" width="780" height="1025" loading="lazy" decoding="async">
+              </picture>
+              <span class="coach__badge" aria-hidden="true"><b>7</b><small>DAN</small></span>
+            </figure>
+            <div class="coach__body">
+              <p class="coach__role" data-i18n="team.coachRole">Head coach</p>
+              <h3 class="coach__name" data-i18n="team.coachName">Yong Taek Yoo</h3>
+              <ol class="timeline" id="coachTimeline"><!--ssr:timeline--><li class="timeline__item">
+      <span class="timeline__year">2005</span>
+      <span class="timeline__text">Coach, Zhejiang Province (China) taekwondo team</span></li><li class="timeline__item">
+      <span class="timeline__year">2006</span>
+      <span class="timeline__text">Coach, Hanyang University taekwondo team · Kukkiwon 3rd-degree master licence</span></li><li class="timeline__item">
+      <span class="timeline__year">2008–2010</span>
+      <span class="timeline__text">Coach, Poongsaeng High School taekwondo team</span></li><li class="timeline__item is-now">
+      <span class="timeline__year">2011–<small>Present</small></span>
+      <span class="timeline__text">Head coach, Phuket taekwondo team (Dragon Taekwondo)</span></li><li class="timeline__item">
+      <span class="timeline__year">2019</span>
+      <span class="timeline__text">Coach, Thailand national taekwondo team</span></li><li class="timeline__item">
+      <span class="timeline__year">2021</span>
+      <span class="timeline__text">Promoted to 7th Dan</span></li><li class="timeline__item is-now">
+      <span class="timeline__year">2023–<small>Present</small></span>
+      <span class="timeline__text">Head coach, Thailand para-taekwondo national team</span></li><!--/ssr:timeline--></ol>
+            </div>
+          </article>
+          <div class="athletes" data-reveal>
+            <!-- 코치진: 유영택·타나크릿 코치 (최영석 총감독은 승단 심사위원진) -->
+            <h3 class="h3 athletes__title" data-i18n="team.staffTitle">Coaches</h3>
+            <div class="staff" id="staffCards"><!--ssr:staff--><article class="mentor" data-tag="7th DAN">
+      <picture class="mentor__photo"><img src="../assets/team/yoo.webp" alt="Coach Yong Taek Yoo" width="300" height="300" loading="lazy" decoding="async"></picture>
+      <div class="mentor__body"><p class="mentor__role">Head coach · Dragon Gym since 2011</p><h4 class="mentor__name">Coach Yong Taek Yoo</h4>
+        <ul class="mentor__items"><li>Taekwondo 7th Dan (2021)</li><li>Thailand national team coach (2019)</li><li>Head coach, Thailand para-taekwondo national team (2023–)</li></ul></div></article><article class="mentor" data-tag="SEA GAMES GOLD ×2">
+      <picture class="mentor__photo"><img src="../assets/team/thanakrit.webp" alt="Coach Thanakrit Yodrak" width="300" height="300" loading="lazy" decoding="async"></picture>
+      <div class="mentor__body"><p class="mentor__role">Coach · Dragon Gym alumnus &amp; Thai national-team athlete</p><h4 class="mentor__name">Coach Thanakrit Yodrak</h4>
+        <ul class="mentor__items"><li>SEA Games gold medallist, 2021 and 2023</li><li>Asian Junior Championships 2017 — bronze</li><li>Trained at Dragon Gym, now coaching the next generation here</li></ul></div></article><!--/ssr:staff--></div>
+            <h3 class="h3 athletes__title" data-i18n="team.athletesTitle">Thai national-team athletes from Dragon Gym</h3>
+            <ul class="athletes__list" id="athleteList"><!--ssr:athletes--><li class="athlete athlete--gold">
+      <picture class="athlete__photo"><img src="../assets/uploads/athletes-20261029113941-llma.webp" alt="Thanakrit Yodrak" width="300" height="300" loading="lazy" decoding="async"></picture>
+      <div class="athlete__body"><h4 class="athlete__name">Thanakrit Yodrak</h4>
+        <ul class="athlete__items"><li>Asian Junior Championships 2017 — bronze</li><li>2017 gold medal</li><li>SEA Games 2021 &amp; 2023 — gold</li></ul></div></li><li class="athlete">
+      <picture class="athlete__photo"><img src="../assets/uploads/athletes-20261029113527-7sdf.webp" alt="Weerapat Krairiksh" width="300" height="300" loading="lazy" decoding="async"></picture>
+      <div class="athlete__body"><h4 class="athlete__name">Weerapat Krairiksh</h4>
+        <ul class="athlete__items"><li>2018 Youth Olympic Games</li><li>2018 Jeju Korea Open</li></ul></div></li><li class="athlete">
+      <picture class="athlete__photo"><img src="../assets/uploads/athletes-20261029114010-9j6b.webp" alt="Chayarin Hokcharasri" width="300" height="300" loading="lazy" decoding="async"></picture>
+      <div class="athlete__body"><h4 class="athlete__name">Chayarin Hokcharasri</h4>
+        <ul class="athlete__items"><li>2018 Jeju Korea Open</li><li>2018 Belgian Open</li></ul></div></li><li class="athlete">
+      <picture class="athlete__photo"><img src="../assets/team/saito.webp" alt="Shin Saito" width="300" height="300" loading="lazy" decoding="async"></picture>
+      <div class="athlete__body"><h4 class="athlete__name">Shin Saito</h4>
+        <ul class="athlete__items"><li>Japan national team</li><li>Asian Junior Championships 2017</li></ul></div></li><li class="athlete">
+      <picture class="athlete__photo"><img src="../assets/uploads/athletes-20261029114035-suno.webp" alt="Nutnicha Saimuang" width="300" height="300" loading="lazy" decoding="async"></picture>
+      <div class="athlete__body"><h4 class="athlete__name">Nutnicha Saimuang</h4>
+        <ul class="athlete__items"><li>2022 World Taekwondo Championships, Sofia</li></ul></div></li><!--/ssr:athletes--></ul>
+          </div>
+        </div>
+        <!-- 승단 심사위원진 (도장 확인 2026-10-29) -->
+        <div class="judges" data-reveal>
+          <div class="judges__head">
+            <span class="judges__seal" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3zm-1.2 13.6-3.4-3.4 1.4-1.4 2 2 4.6-4.6 1.4 1.4-6 6z"/></svg></span>
+            <div>
+              <h3 class="h3 judges__title" data-i18n="team.judgesTitle">Belt-test examiners</h3>
+              <p class="judges__lead" data-i18n="team.judgesLead">Dragon Gym belt tests are judged by Thailand national-team coaches.</p>
+            </div>
+          </div>
+          <ul class="judges__list" id="judgeList"><!--ssr:judges--><li class="judge">
+      <picture class="judge__photo"><img src="../assets/uploads/judges-20261029090155-pouz.webp" alt="Chatchai Choi (Choi Young-seok)" width="300" height="300" loading="lazy" decoding="async"></picture>
+      <h4 class="judge__name">Chatchai Choi (Choi Young-seok)</h4><p class="judge__role">Thailand national team head coach</p><p class="judge__note">Head coach since 2002</p></li><li class="judge">
+      <picture class="judge__photo"><img src="../assets/team/park.webp" alt="Park Hee-gang" width="300" height="300" loading="lazy" decoding="async"></picture>
+      <h4 class="judge__name">Park Hee-gang</h4><p class="judge__role">Thailand national team coach</p><p class="judge__note">Gold medallist, 1998 Bangkok Asian Games</p></li><li class="judge">
+      <picture class="judge__photo"><img src="../assets/team/yoo.webp" alt="Yong Taek Yoo" width="300" height="300" loading="lazy" decoding="async"></picture>
+      <h4 class="judge__name">Yong Taek Yoo</h4><p class="judge__role">Dragon Gym head coach · 7th Dan</p><p class="judge__note">Former Thailand national team coach (2019)</p></li><!--/ssr:judges--></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROGRAMS ================= -->
+    <section class="section programs" id="programs">
+      <div class="container">
+        <div class="section__head" data-reveal>
+          <p class="kicker" data-i18n="programs.kicker">Programs</p>
+          <h2 class="h2" data-i18n="programs.title">From first kick to national team</h2>
+          <p class="lead" data-i18n="programs.lead">Pick the class that fits your child's age and goals. Monthly fees include unlimited classes at your branch.</p>
+        </div>
+        <div class="cards" data-reveal-group>
+          <article class="card card--kids" data-tilt>
+            <span class="card__tag">2–5 y</span>
+            <h3 data-i18n="prog.kids.t">Kids Sport (2–5 y)</h3>
+            <p data-i18n="prog.kids.d">Movement, balance and listening skills through games in 30–60 minute sessions. Parents are welcome to watch.</p>
+            <a href="#trial" class="card__link" data-program="kids" data-i18n="prog.trial">Try this class</a>
+          </article>
+          <article class="card card--basic" data-tilt>
+            <span class="card__tag">5 y +</span>
+            <h3 data-i18n="prog.basic.t">Basic (5 y +)</h3>
+            <p data-i18n="prog.basic.d">Stances, kicks, punches, poomsae and regular belt tests. Builds discipline and confidence from zero.</p>
+            <a href="#trial" class="card__link" data-program="basic" data-i18n="prog.trial">Try this class</a>
+          </article>
+          <article class="card card--acro" data-tilt>
+            <span class="card__tag">Lv 1–4</span>
+            <h3 data-i18n="prog.acro.t">Acrobatics &amp; Demo kick</h3>
+            <p data-i18n="prog.acro.d">Flips, tricks and demonstration kicks in four levels. Builds strength, body control and courage.</p>
+            <a href="#trial" class="card__link" data-program="acro" data-i18n="prog.trial">Try this class</a>
+          </article>
+          <article class="card card--athlete" data-tilt>
+            <span class="card__tag">Team</span>
+            <h3 data-i18n="prog.athlete.t">Athlete</h3>
+            <p data-i18n="prog.athlete.d">High-intensity competition training: kyorugi, technique and conditioning. The path to the national team.</p>
+            <a href="#trial" class="card__link" data-program="athlete" data-i18n="prog.trial">Try this class</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= BRANCHES + MAP ================= -->
+    <section class="section branches" id="branches">
+      <div class="container">
+        <div class="section__head" data-reveal>
+          <p class="kicker" data-i18n="branches.kicker">Branches &amp; map</p>
+          <h2 class="h2" data-i18n="branches.title">Three gyms across Phuket</h2>
+          <p class="lead" data-i18n="branches.lead">Tap a branch or a pin on the map for the address, opening hours and directions. Suan Luang is our main gym.</p>
+        </div>
+        <div class="branches__layout">
+          <div class="branch-list" id="branchList" role="tablist" aria-label="Branches"><!--ssr:branches--><div class="branch is-active" role="tab" tabindex="0" aria-selected="true" data-branch="suanluang" id="branch-suanluang">
+        <div class="branch__head"><span class="branch__name">Suan Luang (HQ)</span><span class="branch__badge">Main gym</span></div>
+        <p class="branch__addr">4/1 Virat Hongyok Rd (Suan Luang), Talat Nuea, Mueang Phuket 83000</p>
+        <div class="branch__meta">
+          
+          <span class="branch__rating">★ 4.8 <small>(16 reviews)</small></span>
+        </div>
+        <div class="branch__actions">
+          <a href="tel:+66869515115">Call 086 951 5115</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=7.881482,98.3751723&amp;destination_place_id=ChIJRR0aUOcxUDARZ1M5sZDEtws" target="_blank" rel="noopener">Directions</a>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=7.881482,98.3751723&amp;query_place_id=ChIJRR0aUOcxUDARZ1M5sZDEtws" target="_blank" rel="noopener">Open in Google Maps</a>
+        </div>
+      </div><div class="branch" role="tab" tabindex="0" aria-selected="false" data-branch="limelight" id="branch-limelight">
+        <div class="branch__head"><span class="branch__name">Limelight</span></div>
+        <p class="branch__addr">Limelight Phuket, 2/23 Dibuk Rd, Talat Yai, Mueang Phuket 83000</p>
+        <div class="branch__meta">
+          
+          
+        </div>
+        <div class="branch__actions">
+          <a href="tel:+66869515115">Call 086 951 5115</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=7.8862402,98.3919712" target="_blank" rel="noopener">Directions</a>
+          <a href="https://www.google.com/maps?q=Limelight+Phuket,+2/23+Dibuk+Rd,+Tambon+Talat+Yai,+Mueang+Phuket+District,+Phuket+83000&amp;ftid=0x305031f75a6dec53:0x2fee43914d396841" target="_blank" rel="noopener">Open in Google Maps</a>
+        </div>
+      </div><div class="branch" role="tab" tabindex="0" aria-selected="false" data-branch="thalang" id="branch-thalang">
+        <div class="branch__head"><span class="branch__name">Thalang</span></div>
+        <p class="branch__addr">Srisoonthorn Rd (X9J3+JQ2), Si Sunthon, Thalang, Phuket 83110</p>
+        <div class="branch__meta">
+          
+          <span class="branch__rating">★ 5.0 <small>(5 reviews)</small></span>
+        </div>
+        <div class="branch__actions">
+          <a href="tel:+66869515115">Call 086 951 5115</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=7.9815713,98.3543901&amp;destination_place_id=ChIJv7B6QgA3UDARr1on4FwEXXw" target="_blank" rel="noopener">Directions</a>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=7.9815713,98.3543901&amp;query_place_id=ChIJv7B6QgA3UDARr1on4FwEXXw" target="_blank" rel="noopener">Open in Google Maps</a>
+        </div>
+      </div><!--/ssr:branches--></div>
+          <div class="map-stack">
+            <div class="map-overview" id="overviewMap" aria-label="Map of all branches"></div>
+            <div class="map-detail">
+              <iframe id="branchMap" title="Google Map — selected branch" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SCHEDULE ================= -->
+    <section class="section schedule" id="schedule">
+      <div class="container">
+        <div class="section__head" data-reveal>
+          <p class="kicker" data-i18n="schedule.kicker">Class schedule</p>
+          <h2 class="h2" data-i18n="schedule.title">Weekly timetable</h2>
+          <p class="lead" data-i18n="schedule.lead">Choose a branch and a day. Classes running right now and the next class are highlighted using Thailand time.</p>
+        </div>
+        <div class="sched-wrap">
+        <div class="sched" data-reveal>
+          <div class="sched__branches" id="schedBranches" role="tablist" aria-label="Schedule by branch"></div>
+          <div class="sched__days" id="schedDays" role="tablist" aria-label="Day of week"></div>
+          <div class="sched__status" id="schedStatus" aria-live="polite"></div>
+          <ol class="sched__list" id="schedList"></ol>
+          <div class="sched__foot">
+            <ul class="legend" id="legend" aria-label="Class colours"></ul>
+          </div>
+          <p class="sched__note" data-i18n="schedule.note">Times may change around belt tests and competitions — please confirm with the gym on LINE or Facebook before your first visit.</p>
+        </div>
+        <!-- 선택 지점의 시간표 포스터를 항상 보여준다. 누르면 확대 -->
+        <figure class="sched-poster" data-reveal>
+          <button type="button" class="sched-poster__btn" id="posterBtn">
+            <picture>
+              <img id="schedPoster" src="../assets/schedule-suanluang.webp" alt="ตารางเรียน สาขาสวนหลวง" width="900" height="1272" loading="lazy">
+            </picture>
+          </button>
+          <figcaption data-i18n="sched.zoom">Tap the poster to enlarge</figcaption>
+        </figure>
+        </div>
+        <!-- 전 지점 주간 시간표를 글자로 — 위 탭 시간표는 스크립트가 그리므로, 스크립트를 돌리지 않는 검색엔진·AI 도 읽게 HTML 에 둔다 -->
+        <details class="sched-all">
+          <summary data-i18n="sched.all">Full weekly timetable for all branches (text)</summary>
+          <div class="sched-all__body" id="schedAllBody"><!--ssr:timetable--><section class="sched-all__branch">
+        <h4>Suan Luang (HQ) <small>Phuket Town</small></h4>
+        <p class="sched-all__addr">4/1 Virat Hongyok Rd (Suan Luang), Talat Nuea, Mueang Phuket 83000 · <a href="tel:+66869515115">086 951 5115</a> · <a href="tel:+66993699565">099 369 9565</a></p>
+        <table>
+          <tbody><tr><th scope="row">Monday</th><td>No classes on this day</td></tr><tr><th scope="row">Tuesday</th><td>16:20–17:20 Basic<br>17:30–18:30 Basic<br>18:30–20:30 Athlete</td></tr><tr><th scope="row">Wednesday</th><td>16:20–17:20 Basic<br>17:30–18:30 Basic<br>18:30–20:30 Athlete</td></tr><tr><th scope="row">Thursday</th><td>15:00–16:00 Kids Sport (3–5 y)<br>16:20–17:20 Basic<br>17:30–18:30 Basic<br>18:30–20:30 Athlete</td></tr><tr><th scope="row">Friday</th><td>16:20–17:20 Basic<br>17:30–18:30 Basic<br>18:30–20:30 Athlete</td></tr><tr><th scope="row">Saturday</th><td>09:00–10:00 Kids Sport (3–5 y)<br>10:00–11:00 Acrobatics (Gymnastics + Demo kick)<br>11:15–12:15 Basic<br>14:00–15:00 Basic<br>15:30–17:30 Athlete<br>16:30–18:30 Athlete</td></tr><tr><th scope="row">Sunday</th><td>10:00–11:00 Basic<br>11:15–12:15 Basic<br>14:00–15:00 Basic<br>15:30–17:30 Athlete<br>16:30–18:30 Athlete</td></tr></tbody>
+        </table>
+      </section><section class="sched-all__branch">
+        <h4>Limelight <small>Phuket Old Town</small></h4>
+        <p class="sched-all__addr">Limelight Phuket, 2/23 Dibuk Rd, Talat Yai, Mueang Phuket 83000 · <a href="tel:+66869515115">086 951 5115</a> · <a href="tel:+66993652365">099 365 2365</a></p>
+        <table>
+          <tbody><tr><th scope="row">Monday</th><td>No classes on this day</td></tr><tr><th scope="row">Tuesday</th><td>16:20–17:20 Basic<br>17:30–18:30 Basic<br>18:30–20:30 Athlete</td></tr><tr><th scope="row">Wednesday</th><td>16:20–17:20 Basic<br>17:30–18:30 Basic<br>18:30–20:30 Athlete</td></tr><tr><th scope="row">Thursday</th><td>16:20–17:20 Basic<br>17:30–18:30 Basic<br>18:30–20:30 Athlete</td></tr><tr><th scope="row">Friday</th><td>15:15–15:45 Kids Sport (2–4 y)<br>16:20–17:20 Basic<br>17:30–18:30 Basic<br>18:30–20:30 Athlete</td></tr><tr><th scope="row">Saturday</th><td>10:00–10:30 Acrobatics<br>10:30–11:00 Acrobatics<br>11:15–12:15 Basic<br>14:00–15:00 Basic<br>15:00–17:00 Athlete</td></tr><tr><th scope="row">Sunday</th><td>10:00–10:30 Kids Sport (2–4 y)<br>10:30–11:00 Kids Sport (2–4 y)<br>11:15–12:15 Basic<br>14:00–15:00 Basic<br>15:00–17:00 Athlete</td></tr></tbody>
+        </table>
+      </section><section class="sched-all__branch">
+        <h4>Thalang <small>Thalang</small></h4>
+        <p class="sched-all__addr">Srisoonthorn Rd (X9J3+JQ2), Si Sunthon, Thalang, Phuket 83110 · <a href="tel:+66869515115">086 951 5115</a> · <a href="tel:+66880082331">088 008 2331</a></p>
+        <table>
+          <tbody><tr><th scope="row">Monday</th><td>No classes on this day</td></tr><tr><th scope="row">Tuesday</th><td>16:20–17:20 Acrobatics (Lv 1–2)<br>17:30–18:30 Acrobatics (Lv 3–4)<br>18:30–20:30 Athlete</td></tr><tr><th scope="row">Wednesday</th><td>16:20–17:20 Basic<br>17:30–18:30 Basic<br>18:30–20:30 Athlete</td></tr><tr><th scope="row">Thursday</th><td>16:20–17:20 Basic<br>17:30–18:30 Basic<br>18:30–20:30 Athlete</td></tr><tr><th scope="row">Friday</th><td>16:20–17:20 Basic<br>17:30–18:30 Basic<br>18:30–20:30 Athlete</td></tr><tr><th scope="row">Saturday</th><td>09:00–09:30 Kids Sport (2–4 y)<br>09:30–10:00 Kids Sport (2–4 y)<br>10:00–11:00 Basic<br>11:15–12:15 Acrobatics (Lv 1–2)<br>14:00–15:00 Basic<br>15:00–17:00 Athlete</td></tr><tr><th scope="row">Sunday</th><td>10:00–11:00 Basic<br>11:15–12:15 Acrobatics (Lv 3–4)<br>14:00–15:00 Basic<br>15:00–17:00 Athlete</td></tr></tbody>
+        </table>
+      </section><!--/ssr:timetable--></div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ================= FACEBOOK ================= -->
+    <section class="section fb" id="facebook">
+      <div class="container">
+        <div class="section__head" data-reveal>
+          <p class="kicker" data-i18n="fb.kicker">Facebook</p>
+          <h2 class="h2" data-i18n="fb.title">Follow us on Facebook</h2>
+          <p class="lead" data-i18n="fb.lead">News, competition results, belt-test dates and clips from class — updated every week on the ดราก้อนยิม เทควันโด ภูเก็ต page.</p>
+          <div class="fb__actions">
+            <a class="btn btn--fb" href="https://www.facebook.com/dragongymtaekwondo" target="_blank" rel="noopener" data-magnetic>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4v2H7v4h3v6h4v-6h3l1-4h-4V8.5c0-.3.2-.5.5-.5z"/></svg>
+              <span data-i18n="fb.follow">Follow the page</span>
+            </a>
+            <a class="btn btn--ghost-dark" data-contact="messenger" href="https://m.me/dragongymtaekwondo" target="_blank" rel="noopener" data-magnetic>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.5 2 2 6.1 2 11.3c0 3 1.5 5.6 3.8 7.3V22l3.5-1.9c.9.2 1.8.4 2.7.4 5.5 0 10-4.1 10-9.2S17.5 2 12 2zm1 12.4-2.6-2.7-5 2.7 5.5-5.8 2.6 2.7 4.9-2.7-5.4 5.8z"/></svg>
+              <span data-i18n="fb.message">Message us</span>
+            </a>
+          </div>
+        </div>
+        <!-- 최신 게시물 피드: feed.json (GitHub Actions 가 공개 페이지에서 주기 수집) 을 페이스북 카드처럼 그린다 -->
+        <div class="feed-head" data-reveal>
+          <h3 class="h3" data-i18n="fb.timeline">Latest posts</h3>
+          <small class="feed-head__updated" id="feedUpdated"></small>
+        </div>
+        <div class="feed" id="feed" aria-live="polite">
+          <noscript><a href="https://www.facebook.com/dragongymtaekwondo">facebook.com/dragongymtaekwondo</a></noscript>
+        </div>
+        <div class="feed-more">
+          <a class="btn btn--fb btn--sm" href="https://www.facebook.com/dragongymtaekwondo" target="_blank" rel="noopener" data-i18n="fb.morePosts">See all posts on Facebook</a>
+        </div>
+        <div class="ig" id="instagram" data-reveal>
+          <div class="ig__head">
+            <h3 class="h3"><span class="ig__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></span>Instagram · <span data-i18n="ig.title">DRAGON TAEKWONDO</span></h3>
+            <a class="btn btn--ig btn--sm" href="https://www.instagram.com/dragon_gym_taekwondo/" target="_blank" rel="noopener">@dragon_gym_taekwondo</a>
+          </div>
+          <div class="ig__grid" id="igGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TRIAL ================= -->
+    <section class="section trial" id="trial">
+      <div class="container trial__grid">
+        <div class="trial__text" data-reveal>
+          <p class="kicker" data-i18n="trial.kicker">Free trial</p>
+          <h2 class="h2" data-i18n="trial.title">Book a free trial class</h2>
+          <p class="lead" data-i18n="trial.lead">Message us on LINE or WhatsApp — no sign-up needed, and we reply the same day.</p>
+          <div class="bring">
+            <h3 class="h3" data-i18n="trial.bring">What to bring</h3>
+            <ul>
+              <li data-i18n="trial.bring1">Comfortable sportswear and a water bottle</li>
+              <li data-i18n="trial.bring2">Arrive 10 minutes early</li>
+              <li data-i18n="trial.bring3">Parents can watch from the side of the mat</li>
+            </ul>
+          </div>
+          <div class="trial__phones" id="trialPhones"><!--ssr:phones--><a href="tel:+66869515115"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.6 3.6a1 1 0 0 1-.25 1l-2.25 2.2z"/></svg>086 951 5115 <small>Main line</small></a><a href="tel:+66993699565"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.6 3.6a1 1 0 0 1-.25 1l-2.25 2.2z"/></svg>099 369 9565 <small>Suan Luang</small></a><a href="tel:+66993652365"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.6 3.6a1 1 0 0 1-.25 1l-2.25 2.2z"/></svg>099 365 2365 <small>Kru Fai</small></a><a href="tel:+66880082331"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.6 3.6a1 1 0 0 1-.25 1l-2.25 2.2z"/></svg>088 008 2331 <small>Kru Bas</small></a><!--/ssr:phones--></div>
+        </div>
+        <!-- 문의는 채팅 앱으로 바로 연결 (모바일: 버튼이 앱을 연다 / PC: QR 을 휴대폰으로 스캔) -->
+        <div class="contact" data-reveal>
+          <h3 class="h3" data-i18n="contact.title">Chat with us</h3>
+          <p class="contact__hint" data-i18n="contact.hint">Tell us the child's name, age and preferred branch and we'll book a trial day. On mobile, tap a button to open the app. On a computer, scan the QR code with your phone.</p>
+          <div class="contact__grid">
+            <a class="chat chat--line" data-contact="line" href="https://line.me/ti/p/K2-bgRDOkr" target="_blank" rel="noopener">
+              <img data-contact-qr="line" src="../assets/line-qr.png" alt="LINE QR code" width="360" height="360" loading="lazy">
+              <span class="chat__btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.2 7.9.3.1.8.2.9.5.1.3 0 .7 0 1l-.2 1c0 .3-.2 1.1 1 .6 1.2-.5 6.3-3.7 8.6-6.4C21.6 14 22 12.6 22 11c0-4.4-4.5-8-10-8z"/></svg><span data-i18n="contact.line">Chat on LINE</span></span>
+            </a>
+            <a class="chat chat--wa" data-contact="whatsapp" href="https://wa.me/qr/YKCJST5QMUUOA1?s=p" target="_blank" rel="noopener">
+              <img data-contact-qr="whatsapp" src="../assets/whatsapp-qr.png" alt="WhatsApp QR code" width="360" height="360" loading="lazy">
+              <span class="chat__btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.3z"/></svg><span data-i18n="contact.wa">Chat on WhatsApp</span></span>
+            </a>
+          </div>
+          <a class="chat-row" data-contact="messenger" href="https://m.me/dragongymtaekwondo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.5 2 2 6.1 2 11.3c0 3 1.5 5.6 3.8 7.3V22l3.5-1.9c.9.2 1.8.4 2.7.4 5.5 0 10-4.1 10-9.2S17.5 2 12 2zm1 12.4-2.6-2.7-5 2.7 5.5-5.8 2.6 2.7 4.9-2.7-5.4 5.8z"/></svg><span data-i18n="contact.fb">Or message us on Facebook Messenger</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section class="section faq" id="faq">
+      <div class="container container--narrow">
+        <div class="section__head" data-reveal>
+          <p class="kicker" data-i18n="faq.kicker">FAQ</p>
+          <h2 class="h2" data-i18n="faq.title">Questions parents ask</h2>
+        </div>
+        <div class="faq__list" data-reveal-group>
+          <details class="faq__item"><summary data-i18n="faq.q1">What age can my child start?</summary><p data-i18n="faq.a1">Kids Sport classes start from 2–3 years old. Basic taekwondo classes start from about 5 years old, with no upper age limit.</p></details>
+          <details class="faq__item"><summary data-i18n="faq.q2">Does my child need experience?</summary><p data-i18n="faq.a2">No. Basic classes start from zero and belt tests are held regularly.</p></details>
+          <details class="faq__item"><summary data-i18n="faq.q3">How much does it cost?</summary><p data-i18n="faq.a3">Fees are monthly with unlimited classes at your branch. Please ask for current prices on LINE or by phone.</p></details>
+          <details class="faq__item"><summary data-i18n="faq.q4">Is the trial class really free?</summary><p data-i18n="faq.a4">Yes. The first trial is free — just send the child's name, age and preferred branch in advance.</p></details>
+          <details class="faq__item"><summary data-i18n="faq.q5">Do we need to buy a uniform right away?</summary><p data-i18n="faq.a5">No. Wear sportswear for the trial. After enrolling you can buy a dobok from the gym.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <img src="../assets/logo.png" alt="Dragon Gym Taekwondo logo" width="72" height="72">
+        <p><strong>Dragon Gym Taekwondo Phuket</strong><br><span lang="th">ดราก้อนยิม เทควันโด ภูเก็ต</span></p>
+        <p class="footer__tag" data-i18n="footer.tag">Train today. Be strong tomorrow.</p>
+      </div>
+      <div>
+        <h4 data-i18n="footer.links">Links</h4>
+        <ul>
+          <li><a href="#about" data-i18n="nav.about">About</a></li>
+          <li><a href="#team" data-i18n="nav.team">Coaches &amp; Athletes</a></li>
+          <li><a href="#programs" data-i18n="nav.programs">Programs</a></li>
+          <li><a href="#schedule" data-i18n="nav.schedule">Schedule</a></li>
+          <li><a href="#trial" data-i18n="nav.trial">Free trial</a></li>
+          <li><a href="https://www.facebook.com/dragongymtaekwondo" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://www.instagram.com/dragon_gym_taekwondo/" target="_blank" rel="noopener">Instagram</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="footer.branches">Branches</h4>
+        <ul id="footerBranches"><!--ssr:footerBranches--><li><a href="https://www.google.com/maps/search/?api=1&amp;query=7.881482,98.3751723&amp;query_place_id=ChIJRR0aUOcxUDARZ1M5sZDEtws" target="_blank" rel="noopener">Suan Luang (HQ)</a></li><li><a href="https://www.google.com/maps?q=Limelight+Phuket,+2/23+Dibuk+Rd,+Tambon+Talat+Yai,+Mueang+Phuket+District,+Phuket+83000&amp;ftid=0x305031f75a6dec53:0x2fee43914d396841" target="_blank" rel="noopener">Limelight</a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=7.9815713,98.3543901&amp;query_place_id=ChIJv7B6QgA3UDARr1on4FwEXXw" target="_blank" rel="noopener">Thalang</a></li><!--/ssr:footerBranches--></ul>
+      </div>
+      <div>
+        <h4 data-i18n="footer.contact">Contact</h4>
+        <ul>
+          <li><a href="tel:+66869515115">086 951 5115</a></li>
+          <li><a data-contact="messenger" href="https://m.me/dragongymtaekwondo" target="_blank" rel="noopener">Messenger</a></li>
+          <li><a data-contact="line" href="https://line.me/ti/p/K2-bgRDOkr" target="_blank" rel="noopener">LINE</a></li>
+          <li><a data-contact="whatsapp" href="https://wa.me/qr/YKCJST5QMUUOA1?s=p" target="_blank" rel="noopener">WhatsApp</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <small>© <span id="year"></span> Dragon Gym Taekwondo Phuket</small>
+      <a href="#top" class="totop" data-i18n="footer.top">Back to top</a>
+    </div>
+  </footer>
+
+  <!-- 플로팅 채팅 버튼: 누르면 앱으로 바로 연결 -->
+  <div class="fabs">
+    <a class="fab fab--wa" data-contact="whatsapp" href="https://wa.me/qr/YKCJST5QMUUOA1?s=p" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.3z"/></svg><span>WhatsApp</span></a>
+    <a class="fab" id="fab" data-contact="line" href="https://line.me/ti/p/K2-bgRDOkr" target="_blank" rel="noopener" aria-label="LINE"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.2 7.9.3.1.8.2.9.5.1.3 0 .7 0 1l-.2 1c0 .3-.2 1.1 1 .6 1.2-.5 6.3-3.7 8.6-6.4C21.6 14 22 12.6 22 11c0-4.4-4.5-8-10-8z"/></svg><span>LINE</span></a>
+  </div>
+
+  <!-- 라이트박스 (포스터 / LINE QR) -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="lightbox__panel">
+      <button class="lightbox__close" id="lbClose" type="button" aria-label="Close" data-i18n-aria="lb.close">×</button>
+      <img id="lbImg" src="" alt="">
+      <button class="lightbox__nav lightbox__nav--prev" id="lbPrev" type="button" aria-label="Previous" hidden>‹</button>
+      <button class="lightbox__nav lightbox__nav--next" id="lbNext" type="button" aria-label="Next" hidden>›</button>
+      <p class="lightbox__caption" id="lbCaption"></p>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" referrerpolicy="no-referrer" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js" defer></script>
+  <script src="../data.js?v=28" defer></script>
+  <script src="../render.js?v=1" defer></script>
+  <script src="../main.js?v=29" defer></script>
+</body>
+</html>
