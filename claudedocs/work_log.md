@@ -111,3 +111,8 @@
    - 화면이 태국어 HTML+JS 라 JS 를 안 돌리는 AI 크롤러는 지점·시간표·영문 문구를 못 본다 → data.js 사전과 content/*.json 에서 영문 llms.txt 를 생성(손으로 한 번 더 적으면 관리자 수정과 어긋남).
    - robots.txt 는 Disallow 를 Allow 앞에 둠: 첫 일치 방식 파서(파이썬 표준 등)에서는 기존 순서로 /admin/ 이 열려 있었다. 표준 파서로 16개 봇의 / 허용·/admin/ 차단 확인.
    - 보류: 배포 워크플로에 `node scripts/build-llms.mjs` 단계 추가는 CI 수정이라 미실행 — 그 전까지 관리자 페이지에서 내용이 바뀌면 llms.txt 는 손으로 재생성해야 한다. 커밋 이 항목 아래 해시.
+
+2. ci(pages): 액션을 Node 24 런타임 버전으로 올리고 배포 직전에 llms.txt 를 다시 생성
+   - checkout v4→v7, setup-node v4→v7, configure-pages v5→v6, upload-pages-artifact v3→v5, deploy-pages v4→v5, setup-chrome v1→v2(각 action.yml 에서 node24 확인).
+   - setup-chrome v2 는 기본이 stable 로 바뀌어 `chrome-version: latest` 로 v1 때 동작 유지(페이스북 수집기가 브라우저 차이에 민감). upload-pages-artifact v4+ 는 dotfile 을 빼지만 site/ 의 dotfile 은 .nojekyll 뿐이고 Actions 배포라 무관.
+   - CI 에서 만든 llms.txt 는 레포에 되돌려 커밋하지 않음(배포본 기준). 미검증: 워크플로는 main 에서만 돌아 머지 후 첫 실행으로 확인해야 한다.
