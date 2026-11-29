@@ -60,7 +60,7 @@ python -m http.server 5190     # http://127.0.0.1:5190/
 
 - **문구·지점·시간표·코치진을 고친 뒤에는 `node scripts/build-pages.mjs` 와 `node scripts/build-llms.mjs` 를 돌려 함께 커밋한다.**
   안 돌려도 화면은 최신 내용으로 그려지지만(스크립트가 다시 그린다), 검색엔진·AI 가 읽는 HTML·JSON-LD·llms.txt 는 옛 내용으로 남는다.
-  관리자 페이지 저장은 이 빌드를 돌리지 않는다 — 배포 워크플로에 빌드 단계를 넣기 전까지는 손으로 돌려야 한다.
+  배포 워크플로(`pages.yml`)가 배포 직전에 두 빌드를 돌리므로 관리자 페이지 저장분은 배포본에 자동 반영된다(레포의 생성물은 다음 수동 빌드 때 갱신).
 - 페이스북 피드는 자동이다. 바로 갱신하려면 Actions 에서 워크플로를 수동 실행하거나 로컬에서 `node scripts/fetch-fb-feed.mjs` 후 커밋한다.
 
 - **관리자 페이지 `https://dragongymphuket.com/admin/`** (자체 화면, DB·서버 없음, tkd.reizwings.jp 관리자와 같은 구성):
