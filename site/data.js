@@ -42,6 +42,13 @@ window.DGT = {
       'fb.seeMore': 'See more', 'fb.seeLess': 'See less', 'fb.viewPost': 'View on Facebook', 'fb.openPhoto': 'Open photo',
       'fb.updated': 'Updated', 'fb.morePosts': 'See all posts on Facebook',
 
+      /* ---- /en/ 페이지의 <head> (scripts/build-pages.mjs 가 넣는다. 태국어는 index.html 원문) ---- */
+      'meta.title': 'Dragon Gym Taekwondo Phuket | Kids & Athlete Taekwondo Classes — Suan Luang · Limelight · Thalang',
+      'meta.desc': 'Taekwondo school in Phuket, teaching for over 10 years under Korean head coach Yong Taek Yoo. Kids Sport (2–5 y), Basic, Acrobatics and Athlete classes at Suan Luang (main gym), Limelight and Thalang. Free trial class — book on LINE or WhatsApp.',
+      'meta.ogTitle': 'Dragon Gym Taekwondo Phuket — taekwondo classes for kids and athletes',
+      'meta.ogDesc': 'Taekwondo for 2-year-olds to national-team athletes at three gyms in Phuket: Suan Luang (main gym), Limelight and Thalang. Free trial class.',
+      'sched.all': 'Full weekly timetable for all branches (text)',
+
       /* ---- data-i18n 키 (HTML 원문은 태국어, 영어는 여기) ---- */
       'nav.about': 'About', 'nav.team': 'Coaches & Athletes',
       'team.kicker': 'Coaches & athletes', 'team.title': 'Coached directly by Korean masters',
@@ -195,7 +202,7 @@ window.DGT = {
       'branches.lead': 'คลิกที่สาขาหรือหมุดบนแผนที่เพื่อดูที่อยู่ เวลาเปิด และเส้นทาง สาขาหลักคือสวนหลวง',
       'schedule.kicker': 'ตารางเรียน', 'schedule.title': 'ตารางเรียนประจำสัปดาห์',
       'schedule.lead': 'เลือกสาขาและวัน ระบบจะไฮไลต์คลาสที่กำลังเรียนและคลาสถัดไปตามเวลาประเทศไทย',
-      'sched.poster': 'ดูโปสเตอร์', 'sched.zoom': 'แตะเพื่อขยายโปสเตอร์', 'ig.title': 'DRAGON TAEKWONDO',
+      'sched.poster': 'ดูโปสเตอร์', 'sched.zoom': 'แตะเพื่อขยายโปสเตอร์', 'sched.all': 'ตารางเรียนทุกสาขาทั้งสัปดาห์ (แบบข้อความ)', 'ig.title': 'DRAGON TAEKWONDO',
       'fb.seeMore': 'ดูเพิ่มเติม', 'fb.seeLess': 'ย่อ', 'fb.viewPost': 'ดูบนเฟซบุ๊ก', 'fb.openPhoto': 'เปิดรูป',
       'fb.updated': 'อัปเดต', 'fb.morePosts': 'ดูโพสต์ทั้งหมดบนเฟซบุ๊ก',
       'schedule.note': 'ตารางอาจเปลี่ยนแปลงในช่วงสอบเลื่อนสายหรือการแข่งขัน กรุณาเช็กกับทางยิมทาง LINE หรือเฟซบุ๊กก่อนมา',
@@ -236,6 +243,13 @@ window.DGT = {
       formNeed: '아이 이름과 나이를 입력해 주세요.',
       msgIntro: '안녕하세요 Dragon Gym! 무료 체험 수업을 예약하고 싶습니다.',
       msgName: '이름', msgAge: '나이', msgBranch: '지점', msgDay: '희망 요일', msgNote: '메모',
+
+      /* ---- /ko/ 페이지의 <head> (scripts/build-pages.mjs 가 넣는다) ---- */
+      'meta.title': '드래곤짐 태권도 푸켓 | Dragon Gym Taekwondo Phuket — 수안루앙 · 라임라이트 · 탈랑',
+      'meta.desc': '푸켓에서 10년 넘게 운영해 온 태권도장. 한국인 수석 코치 유영택 사범이 지도하며 키즈 스포츠(2–5세)·기본반·아크로바틱·선수반을 수안루앙 본관과 라임라이트·탈랑 지점에서 운영합니다. 첫 체험 수업 무료, LINE·WhatsApp 으로 예약.',
+      'meta.ogTitle': '드래곤짐 태권도 푸켓 — Dragon Gym Taekwondo Phuket',
+      'meta.ogDesc': '2세 유아부터 국가대표 선수까지. 푸켓 3개 도장(수안루앙 본관·라임라이트·탈랑)에서 배우는 태권도. 첫 체험 수업 무료.',
+      'sched.all': '전 지점 주간 시간표 (글자로 보기)',
 
       'nav.team': '코치진 & 선수', 'team.kicker': '코치진 & 대표선수', 'team.title': '대한민국 출신 코치진이 직접 지도합니다',
       'team.lead': '드래곤 태권도의 훈련 프로그램은 대한민국 출신 코치진이 직접 지도하며, 지금까지 여러 명의 태국 국가대표 선수를 배출했습니다.',
@@ -304,8 +318,11 @@ window.DGT = {
 
 /* 관리자 페이지(/admin, Sveltia CMS)가 편집하는 콘텐츠. main.js 는 이 Promise 가 끝난 뒤 시작한다.
  * no-cache: Pages CDN 캐시(10분) 대신 매번 재검증해 CMS 저장 후 배포가 끝나면 바로 보이게 한다. */
+/* 언어별 페이지(/en/, /ko/)는 <html data-root="../"> 로 사이트 루트까지의 상대경로를 알려 준다.
+ * (빌드 스크립트가 이 파일을 node 에서 읽을 때는 document 가 없다.) */
+const DGT_ROOT = (typeof document !== 'undefined' && document.documentElement.dataset.root) || '';
 window.DGT_READY = Promise.all(['branches', 'team', 'social', 'contact'].map((name) =>
-  fetch(`content/${name}.json`, { cache: 'no-cache' }).then((r) => {
+  fetch(`${DGT_ROOT}content/${name}.json`, { cache: 'no-cache' }).then((r) => {
     if (!r.ok) throw new Error(`content/${name}.json ${r.status}`);
     return r.json();
   }))).then(([b, team, social, contact]) => Object.assign(window.DGT, { branches: b.branches, team, instagram: social.instagram, reels: social.reels, contact }));
